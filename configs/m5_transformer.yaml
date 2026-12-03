@@ -1,0 +1,33 @@
+base: base.yaml
+experiment_name: m5_transformer
+
+nlp:
+  encoder_type: pretrained
+  pretrained_name: distilbert-base-uncased
+  freeze_backbone: false
+  unfreeze_last_n: 2
+  text_dim: 256
+  use_multitask_attr: true
+  use_contrastive: true
+
+model:
+  representation: cp_remi
+  arch: transformer
+  conditioning: film_cross_attn
+  d_model: 384   # Parameter-matched to Text-MA-LSTM
+  n_layers: 6
+  n_heads: 8
+  dropout: 0.15
+  use_metric_embed: true
+  use_track_embed: true
+  use_temporal_attn: true
+
+training:
+  lr: 0.0005
+  cfg_drop_prob: 0.15
+  attr_loss_weight: 0.25
+  contrastive_loss_weight: 0.15
+
+generation:
+  cfg_scale: 2.0
+  best_of_n: 4

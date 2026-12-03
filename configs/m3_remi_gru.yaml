@@ -1,0 +1,20 @@
+base: base.yaml
+experiment_name: m3_remi_gru
+
+nlp:
+  encoder_type: pretrained
+  freeze_backbone: true
+  use_multitask_attr: false
+
+model:
+  representation: cp_remi
+  arch: gru
+  conditioning: concat
+  d_model: 576   # Parameter-matched to 3-layer LSTM (h=512)
+  n_layers: 3
+  use_metric_embed: true
+  use_track_embed: true
+  use_temporal_attn: false
+
+training:
+  cfg_drop_prob: 0.0

@@ -1,0 +1,33 @@
+base: base.yaml
+experiment_name: m4_text_ma_lstm
+
+nlp:
+  encoder_type: pretrained
+  pretrained_name: distilbert-base-uncased
+  freeze_backbone: false
+  unfreeze_last_n: 2
+  text_dim: 256
+  use_multitask_attr: true
+  use_contrastive: true
+
+model:
+  representation: cp_remi
+  arch: ma_lstm
+  conditioning: film_cross_attn
+  d_model: 512
+  n_layers: 3
+  n_heads: 8
+  dropout: 0.25
+  use_metric_embed: true
+  use_track_embed: true
+  use_temporal_attn: true
+
+training:
+  cfg_drop_prob: 0.15
+  scheduled_sampling_max: 0.12
+  attr_loss_weight: 0.25
+  contrastive_loss_weight: 0.15
+
+generation:
+  cfg_scale: 2.0
+  best_of_n: 4

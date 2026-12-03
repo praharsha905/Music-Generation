@@ -1,0 +1,58 @@
+experiment_name: base
+seed: 42
+
+data:
+  processed_dir: data/processed
+  max_seq_len: 512
+  stride: 256
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  transpose_augment: true
+  transpose_range: [-5, 6]
+
+nlp:
+  encoder_type: pretrained   # bilstm | pretrained
+  pretrained_name: distilbert-base-uncased
+  freeze_backbone: true
+  unfreeze_last_n: 0
+  text_dim: 256
+  max_text_len: 48
+  use_multitask_attr: false
+  use_contrastive: false
+
+model:
+  representation: cp_remi    # flat | cp_remi
+  arch: lstm                 # lstm | gru | ma_lstm | transformer
+  conditioning: concat       # init | concat | film_cross_attn
+  d_model: 512
+  n_layers: 3
+  n_heads: 8
+  dropout: 0.25
+  tie_weights: true
+  use_metric_embed: true
+  use_track_embed: true
+  use_temporal_attn: false
+
+training:
+  batch_size: 32
+  epochs: 40
+  lr: 0.001
+  nlp_lr: 0.00002
+  weight_decay: 0.01
+  label_smoothing: 0.1
+  grad_clip: 1.0
+  warmup_epochs: 2
+  patience: 7
+  amp: true
+  cfg_drop_prob: 0.0
+  scheduled_sampling_max: 0.0
+  attr_loss_weight: 0.25
+  contrastive_loss_weight: 0.15
+
+generation:
+  max_bars: 16
+  temperature: 0.9
+  top_p: 0.92
+  cfg_scale: 1.0
+  best_of_n: 1
