@@ -3,9 +3,9 @@ __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
-data/
-outputs/
-checkpoints/
+/data/
+/outputs/
+/checkpoints/
 *.mid
 *.wav
 *.npz
