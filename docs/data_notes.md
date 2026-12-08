@@ -26,3 +26,28 @@
 
 Takeaway: bar lines must come from the annotated downbeats. A naive tick grid misplaces the
 bar position in 95% of songs, which corrupts every bar/position token.
+
+## Attributes (Step 2, scripts/attribute_stats.py → docs/attribute_stats.json)
+Labels are computed for the exact bar range of each example (8-bar segments for statistics),
+using `src/data/attributes.py` — the same code later measures generated music.
+
+| Attribute | Measure | Classes (tertile boundaries, full dataset) |
+|---|---|---|
+| Tempo | song BPM from annotated beats | slow < 68 ≤ medium < 84.9 ≤ fast |
+| Key / mode | best of the song's annotated keys (K-S correlation picks per segment) | 12 roots × major/minor |
+| Density | note onsets per bar, all tracks | sparse < 12.5 ≤ moderate < 16.5 ≤ dense |
+| Dynamics | mean velocity | soft < 80 ≤ moderate < 89.4 ≤ loud |
+| Register | mean melody pitch (MIDI) | low < 67.8 ≤ mid < 73.4 ≤ high |
+| Mood (derived, prompt wording only) | mode × arousal(tempo, density, dynamics) | happy / calm / sad / tense |
+
+- 8,939 non-empty 8-bar segments from 857 songs. Density/dynamics/register are balanced by
+  construction (~33% each); tempo per segment is 24/34/42% (slow/medium/fast) because tertiles
+  are fit per song and faster songs contain more bars; mode 56% major.
+- **Segment label ≠ whole-song label** in 35% (density), 28% (register), 20% (dynamics),
+  21% (mood) of segments → v1's song-level labels mislabelled a large share of training windows.
+- Unconstrained Krumhansl–Schmuckler matches the annotated main key in 82% of songs, so annotated
+  keys are used as candidates for training labels. For evaluating generated music (no annotation)
+  the unconstrained estimate is used; its ~82% accuracy is an upper bound worth reporting.
+- Thresholds are refit on the **training split only** when the dataset is built (Step 5);
+  the defaults above are for reference.
+- Mood is not an independent target (it is a function of the other labels); it is reported as such.

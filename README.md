@@ -47,7 +47,7 @@ listening test.
 
 - [x] 0. Repository skeleton, config system, utilities
 - [x] 1. POP909 download + annotation-aware MIDI parsing
-- [ ] 2. Segment-level attribute extraction
+- [x] 2. Segment-level attribute extraction
 - [ ] 3. Tokenizers (CP-REMI+, flat)
 - [ ] 4. Text prompts (templated + free-form test set)
 - [ ] 5. Dataset building, windowing, augmentation

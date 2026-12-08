@@ -1,0 +1,62 @@
+{
+  "songs": 857,
+  "segments": 8939,
+  "thresholds": {
+    "tempo_bpm": [
+      68.0,
+      84.88
+    ],
+    "onsets_per_bar": [
+      12.5,
+      16.5
+    ],
+    "mean_velocity": [
+      80.0,
+      89.39
+    ],
+    "melody_pitch": [
+      67.82,
+      73.4
+    ]
+  },
+  "class_balance": {
+    "tempo": {
+      "fast": 3731,
+      "slow": 2184,
+      "medium": 3024
+    },
+    "mode": {
+      "major": 5019,
+      "minor": 3920
+    },
+    "density": {
+      "moderate": 3069,
+      "dense": 2982,
+      "sparse": 2888
+    },
+    "dynamics": {
+      "loud": 2984,
+      "moderate": 2975,
+      "soft": 2980
+    },
+    "register": {
+      "low": 2975,
+      "mid": 2984,
+      "high": 2980
+    },
+    "mood": {
+      "happy": 2032,
+      "calm": 2987,
+      "sad": 2155,
+      "tense": 1765
+    }
+  },
+  "segment_vs_song_disagreement": {
+    "density": 0.3528,
+    "dynamics": 0.2013,
+    "register": 0.282,
+    "mood": 0.2057,
+    "mode": 0.0081
+  },
+  "ks_vs_annotated_key_agreement": 0.8215
+}
