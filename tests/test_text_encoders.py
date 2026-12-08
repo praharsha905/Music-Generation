@@ -75,6 +75,7 @@ def _tiny_hf_model(tmp_path: Path) -> str:
         from transformers import BertTokenizerFast as Tok
     except ImportError:  # transformers versions without the *Fast alias
         from transformers import BertTokenizer as Tok
+    tmp_path.mkdir(parents=True, exist_ok=True)
     words = "a slow sad song in minor fast happy pop calm ! .".split()
     vocab = ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]"] + words
     (tmp_path / "vocab.txt").write_text("\n".join(vocab), encoding="utf-8")
