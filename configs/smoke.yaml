@@ -1,0 +1,18 @@
+# Tiny CPU run to check the whole pipeline end-to-end in ~1-2 minutes (not a real experiment).
+# Uses the M4 architecture at toy size with the small Bi-LSTM text encoder (no download).
+base: m4_text_ma_lstm.yaml
+model:
+  d_model: 64
+  text_encoder: {type: bilstm, n_buckets: 2048, emb_dim: 64}
+  decoder: {n_heads: 4}
+  contrastive_dim: 32
+dataset:
+  max_seq_len: 256
+train:
+  batch_size: 8
+  epochs: 2
+  warmup_steps: 10
+  num_workers: 0
+  log_every: 10
+  limit_train_batches: 30
+  limit_val_batches: 10

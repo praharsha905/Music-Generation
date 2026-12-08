@@ -24,3 +24,23 @@ dataset:
   train_hop_bars: 8          # train windows start every 8 bars (overlapping); val/test do not overlap
   transpose_range: [-5, 6]   # train-only, clipped so every note stays on the piano
   p_mention: 0.7             # probability that a prompt mentions each attribute
+
+train:
+  batch_size: 32
+  epochs: 40
+  lr: 1.0e-3                 # music model
+  nlp_lr: 2.0e-5             # fine-tuned DistilBERT layers
+  weight_decay: 0.01
+  warmup_steps: 500
+  min_lr_ratio: 0.05
+  label_smoothing: 0.1
+  grad_clip: 1.0
+  amp: true                  # mixed precision on CUDA only
+  patience: 7                # early stopping on val NLL per note
+  num_workers: 2
+  log_every: 50
+  attr_weight: 0.25          # used only by models with attribute heads
+  contrastive_weight: 0.15   # used only by models with a contrastive projection
+  temperature: 0.07
+  limit_train_batches: null  # set small numbers for smoke tests
+  limit_val_batches: null

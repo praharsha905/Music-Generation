@@ -10,3 +10,5 @@ model:
   cfg_dropout: 0.15
   attribute_heads: true
   contrastive_dim: 128
+train:
+  lr: 5.0e-4                 # Transformers prefer a lower learning rate
