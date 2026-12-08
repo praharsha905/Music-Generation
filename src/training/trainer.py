@@ -212,7 +212,7 @@ def train(cfg: dict, run_dir: str | Path, resume: bool = True, device: str = "au
             n += 1
             if step % tcfg.get("log_every", 50) == 0:
                 log.info(f"epoch {epoch} step {step} loss {float(logs['total']):.4f} music {float(logs['music']):.4f} "
-                         f"grad {float(gnorm):.2f} lr {scheduler.get_last_lr()[-1]:.2e}")
+                         f"grad {float(gnorm):.2f} lr {max(scheduler.get_last_lr()):.2e}")  # music-model LR (largest group)
         train_metrics = {f"train_{k}": v / max(1, n) for k, v in sums.items()}
         val = evaluate(model, val_loader, tcfg, device, amp, tcfg.get("limit_val_batches"))
         record = {"epoch": epoch, "step": step, "epoch_seconds": round(time.time() - t0, 1), **train_metrics,
