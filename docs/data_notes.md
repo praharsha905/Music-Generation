@@ -71,3 +71,18 @@ Three serializations of the same quantized notes (shared bins: tempo 40–200 BP
   (not copied from the prompt).
 - A 512-token window covers ~23 bars in CP-REMI+ but only ~7 bars in MIDI-like: the context
   advantage of compound tokens is part of the representation effect M1 vs M2 measures.
+
+## Text prompts (Step 4, src/data/prompts.py)
+- Prompts are generated from each example's attributes. Each prompt **mentions a random subset**
+  of attributes (each adjective p=0.7; key+mode 50%, mode only 30%, neither 20%; melody register
+  p=0.42), always at least one. `Prompt.mentioned` stores exactly what was asked for.
+- Training heads and adherence metrics use only mentioned attributes (unmentioned = -1, ignored),
+  so evaluation needs **no text parser** (v1 re-parsed prompts with the same synonym lists).
+- Train and test use **disjoint synonyms** (checked at word level — no shared word, including
+  hyphenated parts) and **disjoint sentence frames**.
+- **Free-form test set** (`assets/prompts_freeform_test.json`): 60 author-written human-style prompts
+  with gold labels only for the attributes each one clearly implies (mood 42, tempo 31, mode 26,
+  key 23, dynamics 20, density 13, register 8). Many use everyday words (50/60 contain at least one
+  training synonym such as "slow" or "sad") and indirect descriptions ("for a rainy night",
+  "to help me fall asleep"). Limitation to report: written by the authors, not crowd-sourced;
+  ideally 2–3 other people review/extend it.

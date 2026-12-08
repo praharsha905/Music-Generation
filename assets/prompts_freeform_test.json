@@ -1,0 +1,529 @@
+{
+ "description": "Author-written, human-style test prompts (not produced by the templates). Labels cover only attributes each prompt clearly states or implies. Key roots: 0=C ... 11=B. Recommended: have 2-3 other people check/extend these.",
+ "version": 1,
+ "prompts": [
+  {
+   "id": "ff000",
+   "text": "A sad piano ballad in A minor for a rainy night",
+   "mentioned": {
+    "mood": "sad",
+    "key": 9,
+    "mode": "minor",
+    "tempo": "slow"
+   }
+  },
+  {
+   "id": "ff001",
+   "text": "Something cheerful and bouncy for a kids' birthday party",
+   "mentioned": {
+    "mood": "happy",
+    "tempo": "fast"
+   }
+  },
+  {
+   "id": "ff002",
+   "text": "Quiet background music to help me fall asleep",
+   "mentioned": {
+    "mood": "calm",
+    "tempo": "slow",
+    "dynamics": "soft",
+    "density": "sparse"
+   }
+  },
+  {
+   "id": "ff003",
+   "text": "An energetic pop chorus that makes you want to dance",
+   "mentioned": {
+    "tempo": "fast",
+    "dynamics": "loud",
+    "mood": "happy"
+   }
+  },
+  {
+   "id": "ff004",
+   "text": "Slow and gentle lullaby with only a few notes",
+   "mentioned": {
+    "tempo": "slow",
+    "dynamics": "soft",
+    "density": "sparse",
+    "mood": "calm"
+   }
+  },
+  {
+   "id": "ff005",
+   "text": "A dramatic, intense piece for a movie chase scene",
+   "mentioned": {
+    "mood": "tense",
+    "tempo": "fast",
+    "dynamics": "loud"
+   }
+  },
+  {
+   "id": "ff006",
+   "text": "Romantic love song in C major, not too fast",
+   "mentioned": {
+    "key": 0,
+    "mode": "major",
+    "tempo": "medium"
+   }
+  },
+  {
+   "id": "ff007",
+   "text": "Melancholic tune in D minor with a high, singing melody",
+   "mentioned": {
+    "mood": "sad",
+    "key": 2,
+    "mode": "minor",
+    "register": "high"
+   }
+  },
+  {
+   "id": "ff008",
+   "text": "Bright happy song in G major",
+   "mentioned": {
+    "mood": "happy",
+    "key": 7,
+    "mode": "major"
+   }
+  },
+  {
+   "id": "ff009",
+   "text": "Peaceful morning music, soft and slow",
+   "mentioned": {
+    "mood": "calm",
+    "dynamics": "soft",
+    "tempo": "slow"
+   }
+  },
+  {
+   "id": "ff010",
+   "text": "A loud, busy track full of notes",
+   "mentioned": {
+    "dynamics": "loud",
+    "density": "dense"
+   }
+  },
+  {
+   "id": "ff011",
+   "text": "Minimal piano piece with lots of space between the notes",
+   "mentioned": {
+    "density": "sparse"
+   }
+  },
+  {
+   "id": "ff012",
+   "text": "Write a breakup song in E minor",
+   "mentioned": {
+    "mood": "sad",
+    "key": 4,
+    "mode": "minor"
+   }
+  },
+  {
+   "id": "ff013",
+   "text": "Nervous, suspenseful music in a minor key",
+   "mentioned": {
+    "mood": "tense",
+    "mode": "minor"
+   }
+  },
+  {
+   "id": "ff014",
+   "text": "Upbeat summer pop in F major",
+   "mentioned": {
+    "tempo": "fast",
+    "mood": "happy",
+    "key": 5,
+    "mode": "major"
+   }
+  },
+  {
+   "id": "ff015",
+   "text": "Calm study music, medium tempo, nothing distracting",
+   "mentioned": {
+    "mood": "calm",
+    "tempo": "medium",
+    "density": "sparse"
+   }
+  },
+  {
+   "id": "ff016",
+   "text": "A grand, powerful finale with a deep bass line",
+   "mentioned": {
+    "dynamics": "loud",
+    "register": "low"
+   }
+  },
+  {
+   "id": "ff017",
+   "text": "Soft piano with a low melody, very relaxing",
+   "mentioned": {
+    "dynamics": "soft",
+    "register": "low",
+    "mood": "calm"
+   }
+  },
+  {
+   "id": "ff018",
+   "text": "Fast and furious music in B minor",
+   "mentioned": {
+    "tempo": "fast",
+    "key": 11,
+    "mode": "minor",
+    "mood": "tense"
+   }
+  },
+  {
+   "id": "ff019",
+   "text": "Nostalgic slow song that sounds like old memories",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "sad"
+   }
+  },
+  {
+   "id": "ff020",
+   "text": "A happy wedding march in D major",
+   "mentioned": {
+    "mood": "happy",
+    "key": 2,
+    "mode": "major"
+   }
+  },
+  {
+   "id": "ff021",
+   "text": "Dark, heavy and loud",
+   "mentioned": {
+    "mode": "minor",
+    "dynamics": "loud"
+   }
+  },
+  {
+   "id": "ff022",
+   "text": "Light and delicate music for a spring garden",
+   "mentioned": {
+    "density": "sparse",
+    "dynamics": "soft",
+    "mood": "calm"
+   }
+  },
+  {
+   "id": "ff023",
+   "text": "Give me a catchy pop hook in A major",
+   "mentioned": {
+    "key": 9,
+    "mode": "major",
+    "mood": "happy"
+   }
+  },
+  {
+   "id": "ff024",
+   "text": "Music for a lonely walk at midnight, slow and quiet",
+   "mentioned": {
+    "tempo": "slow",
+    "dynamics": "soft",
+    "mood": "sad"
+   }
+  },
+  {
+   "id": "ff025",
+   "text": "A fast, high-pitched, sparkling melody",
+   "mentioned": {
+    "tempo": "fast",
+    "register": "high"
+   }
+  },
+  {
+   "id": "ff026",
+   "text": "Thick, layered arrangement in Bb major at a moderate pace",
+   "mentioned": {
+    "density": "dense",
+    "key": 10,
+    "mode": "major",
+    "tempo": "medium"
+   }
+  },
+  {
+   "id": "ff027",
+   "text": "An anxious piece that keeps building tension",
+   "mentioned": {
+    "mood": "tense"
+   }
+  },
+  {
+   "id": "ff028",
+   "text": "Hopeful and warm, like the sun coming up",
+   "mentioned": {
+    "mood": "happy",
+    "mode": "major"
+   }
+  },
+  {
+   "id": "ff029",
+   "text": "A tearful farewell song in F# minor",
+   "mentioned": {
+    "mood": "sad",
+    "key": 6,
+    "mode": "minor"
+   }
+  },
+  {
+   "id": "ff030",
+   "text": "Relaxing coffee-shop background music",
+   "mentioned": {
+    "mood": "calm",
+    "dynamics": "soft"
+   }
+  },
+  {
+   "id": "ff031",
+   "text": "Pumping workout music, fast and loud",
+   "mentioned": {
+    "tempo": "fast",
+    "dynamics": "loud"
+   }
+  },
+  {
+   "id": "ff032",
+   "text": "Simple and sparse melody in C minor",
+   "mentioned": {
+    "density": "sparse",
+    "key": 0,
+    "mode": "minor"
+   }
+  },
+  {
+   "id": "ff033",
+   "text": "A sweet song for my grandmother, gentle and slow",
+   "mentioned": {
+    "dynamics": "soft",
+    "tempo": "slow",
+    "mood": "calm"
+   }
+  },
+  {
+   "id": "ff034",
+   "text": "Make it busy and complex with many notes, in E major",
+   "mentioned": {
+    "density": "dense",
+    "key": 4,
+    "mode": "major"
+   }
+  },
+  {
+   "id": "ff035",
+   "text": "A haunting melody in G minor",
+   "mentioned": {
+    "key": 7,
+    "mode": "minor",
+    "mood": "sad"
+   }
+  },
+  {
+   "id": "ff036",
+   "text": "Playful, quick little tune",
+   "mentioned": {
+    "mood": "happy",
+    "tempo": "fast"
+   }
+  },
+  {
+   "id": "ff037",
+   "text": "Heartbreaking ballad with a soaring high melody",
+   "mentioned": {
+    "mood": "sad",
+    "tempo": "slow",
+    "register": "high"
+   }
+  },
+  {
+   "id": "ff038",
+   "text": "Medium-tempo pop song in Eb major",
+   "mentioned": {
+    "tempo": "medium",
+    "key": 3,
+    "mode": "major"
+   }
+  },
+  {
+   "id": "ff039",
+   "text": "Soothing music for meditation, very soft and slow",
+   "mentioned": {
+    "mood": "calm",
+    "dynamics": "soft",
+    "tempo": "slow"
+   }
+  },
+  {
+   "id": "ff040",
+   "text": "A bold anthem with loud chords",
+   "mentioned": {
+    "dynamics": "loud"
+   }
+  },
+  {
+   "id": "ff041",
+   "text": "Mysterious and tense, played quietly",
+   "mentioned": {
+    "mood": "tense",
+    "dynamics": "soft"
+   }
+  },
+  {
+   "id": "ff042",
+   "text": "Joyful celebration music in Ab major",
+   "mentioned": {
+    "mood": "happy",
+    "key": 8,
+    "mode": "major"
+   }
+  },
+  {
+   "id": "ff043",
+   "text": "Rainy-day piano in F minor, slow",
+   "mentioned": {
+    "key": 5,
+    "mode": "minor",
+    "tempo": "slow",
+    "mood": "sad"
+   }
+  },
+  {
+   "id": "ff044",
+   "text": "A carefree road-trip song",
+   "mentioned": {
+    "mood": "happy",
+    "tempo": "fast"
+   }
+  },
+  {
+   "id": "ff045",
+   "text": "Low, rumbling melody with sparse accompaniment",
+   "mentioned": {
+    "register": "low",
+    "density": "sparse"
+   }
+  },
+  {
+   "id": "ff046",
+   "text": "Something sad but not too slow",
+   "mentioned": {
+    "mood": "sad",
+    "tempo": "medium"
+   }
+  },
+  {
+   "id": "ff047",
+   "text": "A thriller soundtrack cue, urgent and fast",
+   "mentioned": {
+    "mood": "tense",
+    "tempo": "fast"
+   }
+  },
+  {
+   "id": "ff048",
+   "text": "Tender piano duet feeling in Db major",
+   "mentioned": {
+    "dynamics": "soft",
+    "key": 1,
+    "mode": "major"
+   }
+  },
+  {
+   "id": "ff049",
+   "text": "Full, rich pop arrangement with lots going on",
+   "mentioned": {
+    "density": "dense"
+   }
+  },
+  {
+   "id": "ff050",
+   "text": "An emotional song in B major with a high voice line",
+   "mentioned": {
+    "key": 11,
+    "mode": "major",
+    "register": "high"
+   }
+  },
+  {
+   "id": "ff051",
+   "text": "Calm, slow and minimal",
+   "mentioned": {
+    "mood": "calm",
+    "tempo": "slow",
+    "density": "sparse"
+   }
+  },
+  {
+   "id": "ff052",
+   "text": "Exciting fast music for a game level",
+   "mentioned": {
+    "tempo": "fast",
+    "mood": "happy"
+   }
+  },
+  {
+   "id": "ff053",
+   "text": "Gloomy, slow music in Bb minor",
+   "mentioned": {
+    "mood": "sad",
+    "tempo": "slow",
+    "key": 10,
+    "mode": "minor"
+   }
+  },
+  {
+   "id": "ff054",
+   "text": "A loud, cheerful song in C major",
+   "mentioned": {
+    "dynamics": "loud",
+    "mood": "happy",
+    "key": 0,
+    "mode": "major"
+   }
+  },
+  {
+   "id": "ff055",
+   "text": "A slow dance for two in G major",
+   "mentioned": {
+    "tempo": "slow",
+    "key": 7,
+    "mode": "major"
+   }
+  },
+  {
+   "id": "ff056",
+   "text": "Restless, busy music that never sits still",
+   "mentioned": {
+    "mood": "tense",
+    "density": "dense"
+   }
+  },
+  {
+   "id": "ff057",
+   "text": "Warm, mid-range melody at a walking pace",
+   "mentioned": {
+    "register": "mid",
+    "tempo": "medium"
+   }
+  },
+  {
+   "id": "ff058",
+   "text": "Quiet, sad piano for a memorial",
+   "mentioned": {
+    "dynamics": "soft",
+    "mood": "sad"
+   }
+  },
+  {
+   "id": "ff059",
+   "text": "Happy-go-lucky tune in E major, quick",
+   "mentioned": {
+    "mood": "happy",
+    "key": 4,
+    "mode": "major",
+    "tempo": "fast"
+   }
+  }
+ ]
+}

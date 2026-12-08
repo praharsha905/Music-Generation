@@ -49,7 +49,7 @@ listening test.
 - [x] 1. POP909 download + annotation-aware MIDI parsing
 - [x] 2. Segment-level attribute extraction
 - [x] 3. Tokenizers (CP-REMI+, REMI-flat, MIDI-like)
-- [ ] 4. Text prompts (templated + free-form test set)
+- [x] 4. Text prompts (templated + free-form test set)
 - [ ] 5. Dataset building, windowing, augmentation
 - [ ] 6. Text encoders + attribute-only encoder
 - [ ] 7. Music decoders M1–M5
