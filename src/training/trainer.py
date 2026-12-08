@@ -103,7 +103,7 @@ def compute_losses(model: TextToMusic, batch: dict, tcfg: dict, train: bool) -> 
     if "attr_logits" in out and tcfg.get("attr_weight", 0) > 0:
         al = attribute_loss(out["attr_logits"], batch["attr_targets"])
         total = total + tcfg["attr_weight"] * al["loss"]
-        logs.update({f"attr_{k}": v for k, v in al.items()})
+        logs.update({f"attr_{k}": v.detach() for k, v in al.items()})
     if "z_text" in out and tcfg.get("contrastive_weight", 0) > 0 and out["z_text"].shape[0] > 1:
         cl = contrastive_loss(out["z_text"], out["z_music"], batch.get("window_attrs"), tcfg.get("temperature", 0.07))
         total = total + tcfg["contrastive_weight"] * cl
@@ -133,8 +133,9 @@ def evaluate(model: TextToMusic, loader: DataLoader, tcfg: dict, device: str, am
         n_batches += 1
     metrics = {k: v / max(1, n_batches) for k, v in sums.items()}
     metrics.update(nll_per_note(nll, notes))
+    # Per-token values are only comparable within one representation (a CP-REMI+ "token" is a row
+    # of up to 6 predictions), so model comparisons use NLL per note.
     metrics["nll_per_token"] = nll / max(1.0, tokens)
-    metrics["ppl_per_token"] = math.exp(min(50.0, metrics["nll_per_token"]))
     return metrics
 
 
@@ -230,8 +231,8 @@ def train(cfg: dict, run_dir: str | Path, resume: bool = True, device: str = "au
                       "config": cfg}, last_path)
         save_json(history, run_dir / "history.json")
         log.info(f"epoch {epoch} done in {record['epoch_seconds']}s | train loss {train_metrics.get('train_total', float('nan')):.4f} | "
-                 f"val nll/note {val['nll_per_note']:.4f} ({val['bits_per_note']:.3f} bits) | "
-                 f"val ppl/token {val['ppl_per_token']:.2f}{' *best*' if improved else ''}")
+                 f"val nll/note {val['nll_per_note']:.4f} ({val['bits_per_note']:.3f} bits)"
+                 f"{' *best*' if improved else ''}")
 
     best_record = min(history, key=lambda r: r["val_nll_per_note"]) if history else {}
     summary = {"name": cfg.get("name"), "best_epoch": best_record.get("epoch"), "best_val": best_record,
