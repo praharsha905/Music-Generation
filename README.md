@@ -51,7 +51,7 @@ listening test.
 - [x] 3. Tokenizers (CP-REMI+, REMI-flat, MIDI-like)
 - [x] 4. Text prompts (templated + free-form test set)
 - [x] 5. Dataset building, windowing, augmentation
-- [ ] 6. Text encoders + attribute-only encoder
+- [x] 6. Text encoders + attribute-only encoder
 - [ ] 7. Music decoders M1–M5
 - [ ] 8. Losses + resumable trainer
 - [ ] 9. Unified inference (CFG, masks, Best-of-N)
