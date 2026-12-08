@@ -28,6 +28,8 @@ def main() -> None:
     ap.add_argument("--processed-dir", default=str(ROOT / "data" / "processed" / "pop909"))
     ap.add_argument("--out-root", default=str(ROOT / "outputs" / "eval"))
     ap.add_argument("--sets", default="templated,freeform")
+    ap.add_argument("--split", default="test", choices=["val", "test"],
+                    help="use val for tuning decisions; test only for the final numbers")
     ap.add_argument("--bars", type=int, default=16)
     ap.add_argument("--best-of", type=int, default=4)
     ap.add_argument("--cfg-scale", type=float, default=2.0)
@@ -53,7 +55,7 @@ def main() -> None:
             continue
         print(f"evaluating {run} ...")
         s = evaluate_checkpoint(path, args.processed_dir, out, gen, tuple(args.sets.split(",")), args.limit,
-                                device, memo=memo, compute_nll=not args.no_nll)
+                                device, memo=memo, compute_nll=not args.no_nll, split=args.split)
         tpl = s["rerank"].get("templated", {}).get("adherence", {}).get("mean", float("nan"))
         ff = s["rerank"].get("freeform_all", {}).get("adherence", {}).get("mean", float("nan"))
         print(f"  done in {s['seconds']}s | bits/note {s.get('test_bits_per_note', float('nan')):.3f} | "

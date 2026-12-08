@@ -236,7 +236,7 @@ def train(cfg: dict, run_dir: str | Path, resume: bool = True, device: str = "au
                  f"{' *best*' if improved else ''}")
 
     best_record = min(history, key=lambda r: r["val_nll_per_note"]) if history else {}
-    summary = {"name": cfg.get("name"), "best_epoch": best_record.get("epoch"), "best_val": best_record,
+    summary = {"name": cfg.get("name"), "completed": True, "best_epoch": best_record.get("epoch"), "best_val": best_record,
                "epochs_run": len(history), "params": params, "device": device,
                "train_seconds_this_session": round(time.time() - t_start, 1)}
     save_json(summary, run_dir / "train_summary.json")

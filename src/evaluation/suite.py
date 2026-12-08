@@ -41,11 +41,12 @@ def load_split_songs(processed_dir: str | Path, split: str) -> list[Song]:
 
 
 def build_conditions(processed_dir: str | Path, seed: int = 42, bars: int = 16,
-                     sets: tuple[str, ...] = ("templated", "freeform")) -> list[dict[str, Any]]:
+                     sets: tuple[str, ...] = ("templated", "freeform"), split: str = "test") -> list[dict[str, Any]]:
+    """``split='val'`` for tuning decisions (CFG scale, temperature...); ``'test'`` only for final numbers."""
     th = Thresholds.from_dict(load_json(Path(processed_dir) / "thresholds.json"))
     conds: list[dict[str, Any]] = []
     if "templated" in sets:
-        for song in load_split_songs(processed_dir, "test"):
+        for song in load_split_songs(processed_dir, split):
             if song.n_bars < bars:
                 continue
             attrs = compute_attributes(song, 0, bars, thresholds=th)
@@ -59,10 +60,10 @@ def build_conditions(processed_dir: str | Path, seed: int = 42, bars: int = 16,
     return conds
 
 
-def reference_segments(processed_dir: str | Path, bars: int = 16) -> list[Song]:
-    """Real 16-bar openings of the test songs, the reference distribution for overlapped area."""
+def reference_segments(processed_dir: str | Path, bars: int = 16, split: str = "test") -> list[Song]:
+    """Real 16-bar openings of the split's songs, the reference distribution for overlapped area."""
     out = []
-    for s in load_split_songs(processed_dir, "test"):
+    for s in load_split_songs(processed_dir, split):
         if s.n_bars >= bars:
             out.append(Song(s.song_id, s.notes_in_bars(0, bars), s.tempo_bpm, bars))
     return out
@@ -86,7 +87,8 @@ def score_song(song: Song, mentioned: dict, th: Thresholds, memo: MemorizationIn
 def evaluate_checkpoint(checkpoint: str | Path, processed_dir: str | Path, out_dir: str | Path,
                         gen_overrides: dict | None = None, sets: tuple[str, ...] = ("templated", "freeform"),
                         limit: int | None = None, device: str = "cpu", save_midi: int = 10,
-                        memo: MemorizationIndex | None = None, compute_nll: bool = True, log=print) -> dict:
+                        memo: MemorizationIndex | None = None, compute_nll: bool = True, log=print,
+                        split: str = "test") -> dict:
     import torch
 
     from src.inference.generate import GenerationConfig, Generator, load_model, save_candidate
@@ -98,7 +100,7 @@ def evaluate_checkpoint(checkpoint: str | Path, processed_dir: str | Path, out_d
     gen_cfg = GenerationConfig(**{**{"max_bars": 16, "best_of_n": 4, "cfg_scale": 2.0, "seed": 0}, **(gen_overrides or {})})
     gen_cfg.rerank_with_labels = False                      # evaluation never lets the reranker see gold labels
     generator = Generator(model, th, device)
-    conds = build_conditions(processed_dir, cfg.get("seed", 42), gen_cfg.max_bars, sets)[:limit]
+    conds = build_conditions(processed_dir, cfg.get("seed", 42), gen_cfg.max_bars, sets, split)[:limit]
     run_name = f"{cfg.get('name')}_seed{cfg.get('seed')}"
 
     records, t0 = [], time.time()
@@ -123,19 +125,19 @@ def evaluate_checkpoint(checkpoint: str | Path, processed_dir: str | Path, out_d
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     summary: dict[str, Any] = {"run": run_name, "model": cfg.get("name"), "seed": cfg.get("seed"),
-                               "checkpoint": str(checkpoint), "generation": gen_cfg.__dict__,
+                               "checkpoint": str(checkpoint), "generation": gen_cfg.__dict__, "split": split,
                                "n_conditions": len(conds), "seconds": round(time.time() - t0, 1)}
     if compute_nll:
         rep = cfg["model"]["representation"]
         dcfg = cfg["dataset"]
-        test_ds = MusicTextDataset(processed_dir, "test", rep, max_seq_len=dcfg["max_seq_len"],
+        test_ds = MusicTextDataset(processed_dir, split, rep, max_seq_len=dcfg["max_seq_len"],
                                    max_window_bars=dcfg["max_window_bars"], seed=cfg["seed"])
         loader = make_loader(test_ds, cfg["train"]["batch_size"], False, 0, cfg["seed"])
         tm = evaluate(model, loader, cfg["train"], device, amp=device == "cuda")
         summary["test_nll_per_note"], summary["test_bits_per_note"] = tm["nll_per_note"], tm["bits_per_note"]
         summary["test_attr_acc"] = {k: v for k, v in tm.items() if k.startswith("attr_acc")}
 
-    refs = reference_segments(processed_dir, gen_cfg.max_bars)
+    refs = reference_segments(processed_dir, gen_cfg.max_bars, split)
     ref_feats = [song_features(s) for s in refs]
     for pick in ("first", "rerank"):
         rows = [r for r in records if r["pick"] == pick]

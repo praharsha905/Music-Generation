@@ -56,7 +56,7 @@ listening test.
 - [x] 8. Losses + resumable trainer
 - [x] 9. Unified inference (CFG, masks, Best-of-N)
 - [x] 10. Evaluation, statistics, paper exports
-- [ ] 11. Colab notebook
+- [x] 11. Colab notebook (`notebooks/colab_pipeline.ipynb`)
 - [ ] Phase 2: Lakh pretraining
 
 ## Quick start
@@ -69,3 +69,14 @@ pytest                                   # or: python tests/run_without_pytest.p
 
 Config overrides use dotted keys, e.g. `seed=43 train.lr=3e-4`.
 In YAML, write floats with a dot (`1.0e-3`, not `1e-3`) so they parse as numbers.
+
+## Running on Google Colab (T4)
+
+1. Push this branch: `git push -u origin v2`
+2. Open `notebooks/colab_pipeline.ipynb` in Colab (File → Open notebook → GitHub → this repo, branch `v2`),
+   choose `Runtime → Change runtime type → T4 GPU`, then `Runtime → Run all`.
+3. After any disconnect, `Run all` again: data is cached on Drive, finished runs are skipped and
+   unfinished runs resume from `last.pt`.
+
+Order inside the notebook: data → tests → T4 timing check → M1–M5 + M4-A × 3 seeds → CFG tuning on the
+**validation** split → ablations → final **test** evaluation → LaTeX tables / PDF figures → audio demos.

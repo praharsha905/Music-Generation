@@ -37,6 +37,16 @@ DISPLAY = {
 }
 ORDER = list(DISPLAY)
 PROPOSED = "m4_text_ma_lstm"
+ABLATIONS = {  # run names used by the Colab notebook's ablation cell (name=... override)
+    "m4_ablate_no_film": "w/o FiLM",
+    "m4_ablate_no_cross_attn": "w/o cross-attention",
+    "m4_ablate_no_self_attn": "w/o self-attention",
+    "m4_ablate_no_cfg": "w/o classifier-free guidance training",
+    "m4_ablate_no_aux": "w/o attribute + contrastive losses",
+    "m4_ablate_frozen_text": "frozen DistilBERT",
+    "m4_ablate_bilstm_text": "Bi-LSTM text encoder (no pretraining)",
+    "m2_remi_flat": "M2 with REMI-flat tokens",
+}
 
 
 def load_runs(eval_root: Path):
@@ -78,18 +88,22 @@ def main() -> None:
 
     summaries, samples = load_runs(eval_root)
     models = [m for m in ORDER if m in summaries]
+    ablation_models = [m for m in ABLATIONS if m in summaries]
     if args.include_other:
-        models += [m for m in summaries if m not in ORDER]
+        models += [m for m in summaries if m not in ORDER and m not in ABLATIONS]
+    for m in ablation_models:
+        DISPLAY.setdefault(m, ABLATIONS[m])
     if not models:
         raise SystemExit(f"no evaluated runs under {eval_root}")
-    rows_by_model = {m: [r for r in samples[m] if r["pick"] == args.pick] for m in models}
+    all_models = models + ablation_models
+    rows_by_model = {m: [r for r in samples[m] if r["pick"] == args.pick] for m in all_models}
 
     agg: dict = {}
     columns = [("bits", "Bits/note $\\downarrow$"), ("adh_tpl", "Adh. templ. $\\uparrow$"),
                ("adh_ff", "Adh. free-form $\\uparrow$"), ("adh_ind", "Adh. indep. $\\uparrow$"),
                ("scale", "Scale cons."), ("groove", "Groove"), ("oa", "OA $\\uparrow$"), ("copy", "Copied \\%")]
-    table_rows = []
-    for m in models:
+    table_rows, ablation_rows = [], []
+    for m in all_models:
         rows, sums = rows_by_model[m], summaries[m]
         bits = [s["test_bits_per_note"] for s in sums if "test_bits_per_note" in s]
         oa = [np.nanmean(list(s[args.pick]["overlapped_area"].values())) for s in sums if s[args.pick].get("overlapped_area")]
@@ -113,7 +127,7 @@ def main() -> None:
             cells.append(fmt(*stats[key]))
         cells.append(fmt(stats["oa"][0]))
         cells.append(fmt(*stats["copy"], pct=True))
-        table_rows.append((DISPLAY.get(m, m), stats["seeds"], cells))
+        (ablation_rows if m in ablation_models else table_rows).append((DISPLAY.get(m, m), stats["seeds"], cells))
 
     # ---- significance: proposed vs every other model on per-sample adherence (templated + free-form)
     sig = {}
@@ -140,6 +154,17 @@ def main() -> None:
         w.writerow(["model", "seeds"] + [c[0] for c in columns])
         for (name, seeds, cells) in table_rows:
             w.writerow([name, seeds] + [c.replace("{\\scriptsize", "").replace("}", "").replace("$\\pm$", "+-") for c in cells])
+
+    if ablation_rows:
+        ref_row = next((r for r in table_rows if r[0] == DISPLAY[PROPOSED]), None)
+        al = [r"\begin{table*}[t]", r"\centering", r"\caption{Ablations of " + DISPLAY[PROPOSED] +
+              r" (one change at a time; same metrics as Table~\ref{tab:main}).}", r"\label{tab:ablation}",
+              r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{l c " + "c" * len(columns) + "}", r"\toprule",
+              header, r"\midrule"]
+        for name, seeds, cells in ([ref_row] if ref_row else []) + ablation_rows:
+            al.append(" & ".join([name, str(seeds)] + cells) + r" \\")
+        al += [r"\bottomrule", r"\end{tabular}}", r"\end{table*}"]
+        (paper / "tables" / "ablations.tex").write_text("\n".join(al) + "\n", encoding="utf-8")
 
     if sig:
         sl = [r"\begin{table}[t]", r"\centering", r"\caption{Adherence of " + DISPLAY[PROPOSED] +
