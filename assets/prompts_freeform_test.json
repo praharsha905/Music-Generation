@@ -1,6 +1,6 @@
 {
- "description": "Author-written, human-style test prompts (not produced by the templates). Labels cover only attributes each prompt clearly states or implies. Key roots: 0=C ... 11=B. Recommended: have 2-3 other people check/extend these.",
- "version": 1,
+ "description": "Human-style test prompts not produced by the templates. source='author': written by the authors; other sources: written independently by volunteers who labelled their own intent. A key root counts only if named in the text; 'intended' keeps the writer's full answers. Key roots: 0=C ... 11=B.",
+ "version": 2,
  "prompts": [
   {
    "id": "ff000",
@@ -10,7 +10,8 @@
     "key": 9,
     "mode": "minor",
     "tempo": "slow"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff001",
@@ -18,7 +19,8 @@
    "mentioned": {
     "mood": "happy",
     "tempo": "fast"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff002",
@@ -28,7 +30,8 @@
     "tempo": "slow",
     "dynamics": "soft",
     "density": "sparse"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff003",
@@ -37,7 +40,8 @@
     "tempo": "fast",
     "dynamics": "loud",
     "mood": "happy"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff004",
@@ -47,7 +51,8 @@
     "dynamics": "soft",
     "density": "sparse",
     "mood": "calm"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff005",
@@ -56,7 +61,8 @@
     "mood": "tense",
     "tempo": "fast",
     "dynamics": "loud"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff006",
@@ -65,7 +71,8 @@
     "key": 0,
     "mode": "major",
     "tempo": "medium"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff007",
@@ -75,7 +82,8 @@
     "key": 2,
     "mode": "minor",
     "register": "high"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff008",
@@ -84,7 +92,8 @@
     "mood": "happy",
     "key": 7,
     "mode": "major"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff009",
@@ -93,7 +102,8 @@
     "mood": "calm",
     "dynamics": "soft",
     "tempo": "slow"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff010",
@@ -101,14 +111,16 @@
    "mentioned": {
     "dynamics": "loud",
     "density": "dense"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff011",
    "text": "Minimal piano piece with lots of space between the notes",
    "mentioned": {
     "density": "sparse"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff012",
@@ -117,7 +129,8 @@
     "mood": "sad",
     "key": 4,
     "mode": "minor"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff013",
@@ -125,7 +138,8 @@
    "mentioned": {
     "mood": "tense",
     "mode": "minor"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff014",
@@ -135,7 +149,8 @@
     "mood": "happy",
     "key": 5,
     "mode": "major"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff015",
@@ -144,7 +159,8 @@
     "mood": "calm",
     "tempo": "medium",
     "density": "sparse"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff016",
@@ -152,7 +168,8 @@
    "mentioned": {
     "dynamics": "loud",
     "register": "low"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff017",
@@ -161,7 +178,8 @@
     "dynamics": "soft",
     "register": "low",
     "mood": "calm"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff018",
@@ -171,7 +189,8 @@
     "key": 11,
     "mode": "minor",
     "mood": "tense"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff019",
@@ -179,7 +198,8 @@
    "mentioned": {
     "tempo": "slow",
     "mood": "sad"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff020",
@@ -188,7 +208,8 @@
     "mood": "happy",
     "key": 2,
     "mode": "major"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff021",
@@ -196,7 +217,8 @@
    "mentioned": {
     "mode": "minor",
     "dynamics": "loud"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff022",
@@ -205,7 +227,8 @@
     "density": "sparse",
     "dynamics": "soft",
     "mood": "calm"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff023",
@@ -214,7 +237,8 @@
     "key": 9,
     "mode": "major",
     "mood": "happy"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff024",
@@ -223,7 +247,8 @@
     "tempo": "slow",
     "dynamics": "soft",
     "mood": "sad"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff025",
@@ -231,7 +256,8 @@
    "mentioned": {
     "tempo": "fast",
     "register": "high"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff026",
@@ -241,14 +267,16 @@
     "key": 10,
     "mode": "major",
     "tempo": "medium"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff027",
    "text": "An anxious piece that keeps building tension",
    "mentioned": {
     "mood": "tense"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff028",
@@ -256,7 +284,8 @@
    "mentioned": {
     "mood": "happy",
     "mode": "major"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff029",
@@ -265,7 +294,8 @@
     "mood": "sad",
     "key": 6,
     "mode": "minor"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff030",
@@ -273,7 +303,8 @@
    "mentioned": {
     "mood": "calm",
     "dynamics": "soft"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff031",
@@ -281,7 +312,8 @@
    "mentioned": {
     "tempo": "fast",
     "dynamics": "loud"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff032",
@@ -290,7 +322,8 @@
     "density": "sparse",
     "key": 0,
     "mode": "minor"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff033",
@@ -299,7 +332,8 @@
     "dynamics": "soft",
     "tempo": "slow",
     "mood": "calm"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff034",
@@ -308,7 +342,8 @@
     "density": "dense",
     "key": 4,
     "mode": "major"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff035",
@@ -317,7 +352,8 @@
     "key": 7,
     "mode": "minor",
     "mood": "sad"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff036",
@@ -325,7 +361,8 @@
    "mentioned": {
     "mood": "happy",
     "tempo": "fast"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff037",
@@ -334,7 +371,8 @@
     "mood": "sad",
     "tempo": "slow",
     "register": "high"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff038",
@@ -343,7 +381,8 @@
     "tempo": "medium",
     "key": 3,
     "mode": "major"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff039",
@@ -352,14 +391,16 @@
     "mood": "calm",
     "dynamics": "soft",
     "tempo": "slow"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff040",
    "text": "A bold anthem with loud chords",
    "mentioned": {
     "dynamics": "loud"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff041",
@@ -367,7 +408,8 @@
    "mentioned": {
     "mood": "tense",
     "dynamics": "soft"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff042",
@@ -376,7 +418,8 @@
     "mood": "happy",
     "key": 8,
     "mode": "major"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff043",
@@ -386,7 +429,8 @@
     "mode": "minor",
     "tempo": "slow",
     "mood": "sad"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff044",
@@ -394,7 +438,8 @@
    "mentioned": {
     "mood": "happy",
     "tempo": "fast"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff045",
@@ -402,7 +447,8 @@
    "mentioned": {
     "register": "low",
     "density": "sparse"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff046",
@@ -410,7 +456,8 @@
    "mentioned": {
     "mood": "sad",
     "tempo": "medium"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff047",
@@ -418,7 +465,8 @@
    "mentioned": {
     "mood": "tense",
     "tempo": "fast"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff048",
@@ -427,14 +475,16 @@
     "dynamics": "soft",
     "key": 1,
     "mode": "major"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff049",
    "text": "Full, rich pop arrangement with lots going on",
    "mentioned": {
     "density": "dense"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff050",
@@ -443,7 +493,8 @@
     "key": 11,
     "mode": "major",
     "register": "high"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff051",
@@ -452,7 +503,8 @@
     "mood": "calm",
     "tempo": "slow",
     "density": "sparse"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff052",
@@ -460,7 +512,8 @@
    "mentioned": {
     "tempo": "fast",
     "mood": "happy"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff053",
@@ -470,7 +523,8 @@
     "tempo": "slow",
     "key": 10,
     "mode": "minor"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff054",
@@ -480,7 +534,8 @@
     "mood": "happy",
     "key": 0,
     "mode": "major"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff055",
@@ -489,7 +544,8 @@
     "tempo": "slow",
     "key": 7,
     "mode": "major"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff056",
@@ -497,7 +553,8 @@
    "mentioned": {
     "mood": "tense",
     "density": "dense"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff057",
@@ -505,7 +562,8 @@
    "mentioned": {
     "register": "mid",
     "tempo": "medium"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff058",
@@ -513,7 +571,8 @@
    "mentioned": {
     "dynamics": "soft",
     "mood": "sad"
-   }
+   },
+   "source": "author"
   },
   {
    "id": "ff059",
@@ -523,6 +582,788 @@
     "key": 4,
     "mode": "major",
     "tempo": "fast"
+   },
+   "source": "author"
+  },
+  {
+   "id": "friend_1_000",
+   "source": "friend_1",
+   "text": "Play something slow and peaceful, like the music you'd want on while watching rain outside your window.",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "calm",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "mid"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "calm",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "mid"
+   }
+  },
+  {
+   "id": "friend_1_001",
+   "source": "friend_1",
+   "text": "I need something cheerful and bouncy to kick-start my morning.",
+   "mentioned": {
+    "tempo": "fast",
+    "mood": "happy",
+    "density": "dense",
+    "dynamics": "moderate",
+    "register": "high",
+    "mode": "major"
+   },
+   "intended": {
+    "tempo": "fast",
+    "mood": "happy",
+    "density": "dense",
+    "dynamics": "moderate",
+    "register": "high",
+    "mode": "major",
+    "key": 0
+   }
+  },
+  {
+   "id": "friend_1_002",
+   "source": "friend_1",
+   "text": "A really emotional, sad piano piece that feels like saying goodbye to someone.",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "sad",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "low",
+    "mode": "minor"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "sad",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "low",
+    "mode": "minor",
+    "key": 9
+   }
+  },
+  {
+   "id": "friend_1_003",
+   "source": "friend_1",
+   "text": "Something intense and dramatic, like the music playing during a big movie confrontation.",
+   "mentioned": {
+    "tempo": "fast",
+    "mood": "tense",
+    "density": "dense",
+    "dynamics": "loud",
+    "register": "high",
+    "mode": "minor"
+   },
+   "intended": {
+    "tempo": "fast",
+    "mood": "tense",
+    "density": "dense",
+    "dynamics": "loud",
+    "register": "high",
+    "mode": "minor",
+    "key": 2
+   }
+  },
+  {
+   "id": "friend_1_004",
+   "source": "friend_1",
+   "text": "A gentle little tune for winding down after a long and exhausting day.",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "calm",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "high"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "calm",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "high"
+   }
+  },
+  {
+   "id": "friend_1_005",
+   "source": "friend_1",
+   "text": "Give me something energetic and joyful that makes me want to jump out of my chair.",
+   "mentioned": {
+    "tempo": "fast",
+    "mood": "happy",
+    "density": "dense",
+    "dynamics": "loud",
+    "register": "mid",
+    "mode": "major"
+   },
+   "intended": {
+    "tempo": "fast",
+    "mood": "happy",
+    "density": "dense",
+    "dynamics": "loud",
+    "register": "mid",
+    "mode": "major",
+    "key": 7
+   }
+  },
+  {
+   "id": "friend_1_006",
+   "source": "friend_1",
+   "text": "Something melancholic for a lonely evening, but not overwhelmingly dramatic.",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "sad",
+    "density": "moderate",
+    "dynamics": "soft",
+    "register": "mid",
+    "mode": "minor"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "sad",
+    "density": "moderate",
+    "dynamics": "soft",
+    "register": "mid",
+    "mode": "minor",
+    "key": 4
+   }
+  },
+  {
+   "id": "friend_1_007",
+   "source": "friend_1",
+   "text": "Music that feels like waiting nervously for some really important news.",
+   "mentioned": {
+    "tempo": "medium",
+    "mood": "tense",
+    "density": "moderate",
+    "dynamics": "moderate",
+    "register": "low",
+    "mode": "minor"
+   },
+   "intended": {
+    "tempo": "medium",
+    "mood": "tense",
+    "density": "moderate",
+    "dynamics": "moderate",
+    "register": "low",
+    "mode": "minor"
+   }
+  },
+  {
+   "id": "friend_1_008",
+   "source": "friend_1",
+   "text": "A light and sweet melody for a relaxed Sunday afternoon.",
+   "mentioned": {
+    "tempo": "medium",
+    "mood": "happy",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "high",
+    "mode": "major"
+   },
+   "intended": {
+    "tempo": "medium",
+    "mood": "happy",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "high",
+    "mode": "major",
+    "key": 5
+   }
+  },
+  {
+   "id": "friend_1_009",
+   "source": "friend_1",
+   "text": "Make it lively and playful, something that feels like running through a busy city.",
+   "mentioned": {
+    "tempo": "fast",
+    "mood": "happy",
+    "density": "dense",
+    "dynamics": "moderate",
+    "register": "high"
+   },
+   "intended": {
+    "tempo": "fast",
+    "mood": "happy",
+    "density": "dense",
+    "dynamics": "moderate",
+    "register": "high"
+   }
+  },
+  {
+   "id": "friend_1_010",
+   "source": "friend_1",
+   "text": "I'd love something warm and comforting to listen to before falling asleep.",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "calm",
+    "density": "moderate",
+    "dynamics": "soft",
+    "register": "low",
+    "mode": "major"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "calm",
+    "density": "moderate",
+    "dynamics": "soft",
+    "register": "low",
+    "mode": "major",
+    "key": 2
+   }
+  },
+  {
+   "id": "friend_1_011",
+   "source": "friend_1",
+   "text": "A quiet, heartbreaking melody that captures the feeling of missing old memories.",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "sad",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "low",
+    "mode": "minor"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "sad",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "low",
+    "mode": "minor",
+    "key": 0
+   }
+  },
+  {
+   "id": "friend_1_012",
+   "source": "friend_1",
+   "text": "Something fast and suspenseful, as if something unexpected is about to happen.",
+   "mentioned": {
+    "tempo": "fast",
+    "mood": "tense",
+    "density": "dense",
+    "dynamics": "loud",
+    "register": "high",
+    "mode": "minor"
+   },
+   "intended": {
+    "tempo": "fast",
+    "mood": "tense",
+    "density": "dense",
+    "dynamics": "loud",
+    "register": "high",
+    "mode": "minor",
+    "key": 4
+   }
+  },
+  {
+   "id": "friend_1_013",
+   "source": "friend_1",
+   "text": "Play something smooth and relaxing that I can keep in the background while studying.",
+   "mentioned": {
+    "tempo": "medium",
+    "mood": "calm",
+    "density": "moderate",
+    "dynamics": "soft",
+    "register": "mid"
+   },
+   "intended": {
+    "tempo": "medium",
+    "mood": "calm",
+    "density": "moderate",
+    "dynamics": "soft",
+    "register": "mid"
+   }
+  },
+  {
+   "id": "friend_1_014",
+   "source": "friend_1",
+   "text": "A soft, cheerful melody that reminds me of childhood summers.",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "happy",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "high",
+    "mode": "major"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "happy",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "high",
+    "mode": "major",
+    "key": 7
+   }
+  },
+  {
+   "id": "friend_1_015",
+   "source": "friend_1",
+   "text": "I want a powerful, uplifting tune that feels like celebrating a huge achievement.",
+   "mentioned": {
+    "tempo": "fast",
+    "mood": "happy",
+    "density": "moderate",
+    "dynamics": "loud",
+    "register": "high",
+    "mode": "major"
+   },
+   "intended": {
+    "tempo": "fast",
+    "mood": "happy",
+    "density": "moderate",
+    "dynamics": "loud",
+    "register": "high",
+    "mode": "major",
+    "key": 10
+   }
+  },
+  {
+   "id": "friend_1_016",
+   "source": "friend_1",
+   "text": "Something emotional and thoughtful for a quiet journey back home.",
+   "mentioned": {
+    "tempo": "medium",
+    "mood": "sad",
+    "density": "moderate",
+    "dynamics": "soft",
+    "register": "mid",
+    "mode": "minor"
+   },
+   "intended": {
+    "tempo": "medium",
+    "mood": "sad",
+    "density": "moderate",
+    "dynamics": "soft",
+    "register": "mid",
+    "mode": "minor"
+   }
+  },
+  {
+   "id": "friend_1_017",
+   "source": "friend_1",
+   "text": "A mysterious and slightly unsettling melody, like walking alone through a foggy forest.",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "tense",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "low",
+    "mode": "minor"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "tense",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "low",
+    "mode": "minor",
+    "key": 6
+   }
+  },
+  {
+   "id": "friend_1_018",
+   "source": "friend_1",
+   "text": "Create something bright and exciting that sounds like the beginning of a new adventure.",
+   "mentioned": {
+    "tempo": "medium",
+    "mood": "happy",
+    "density": "dense",
+    "dynamics": "moderate",
+    "register": "mid",
+    "mode": "major"
+   },
+   "intended": {
+    "tempo": "medium",
+    "mood": "happy",
+    "density": "dense",
+    "dynamics": "moderate",
+    "register": "mid",
+    "mode": "major",
+    "key": 9
+   }
+  },
+  {
+   "id": "friend_1_019",
+   "source": "friend_1",
+   "text": "Something peaceful and flowing to help me concentrate on a creative project.",
+   "mentioned": {
+    "tempo": "medium",
+    "mood": "calm",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "mid"
+   },
+   "intended": {
+    "tempo": "medium",
+    "mood": "calm",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "mid"
+   }
+  },
+  {
+   "id": "friend_2_000",
+   "source": "friend_2",
+   "text": "A slow, heartbroken tune for staring out the window at night",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "sad",
+    "density": "sparse",
+    "dynamics": "soft",
+    "mode": "minor"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "sad",
+    "density": "sparse",
+    "dynamics": "soft",
+    "mode": "minor"
+   }
+  },
+  {
+   "id": "friend_2_001",
+   "source": "friend_2",
+   "text": "Play something bright and bouncy to start my morning right",
+   "mentioned": {
+    "tempo": "fast",
+    "mood": "happy",
+    "register": "high",
+    "mode": "major"
+   },
+   "intended": {
+    "tempo": "fast",
+    "mood": "happy",
+    "register": "high",
+    "mode": "major"
+   }
+  },
+  {
+   "id": "friend_2_002",
+   "source": "friend_2",
+   "text": "Background piano for studying late at night, nothing too distracting",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "calm",
+    "density": "sparse",
+    "dynamics": "soft"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "calm",
+    "density": "sparse",
+    "dynamics": "soft"
+   }
+  },
+  {
+   "id": "friend_2_003",
+   "source": "friend_2",
+   "text": "Something tense and heavy in D minor, like a big plot twist is about to happen",
+   "mentioned": {
+    "mood": "tense",
+    "dynamics": "loud",
+    "register": "low",
+    "mode": "minor",
+    "key": 2
+   },
+   "intended": {
+    "mood": "tense",
+    "dynamics": "loud",
+    "register": "low",
+    "mode": "minor",
+    "key": 2
+   }
+  },
+  {
+   "id": "friend_2_004",
+   "source": "friend_2",
+   "text": "Just a simple, cheerful little melody in C major",
+   "mentioned": {
+    "tempo": "medium",
+    "mood": "happy",
+    "density": "sparse",
+    "mode": "major",
+    "key": 0
+   },
+   "intended": {
+    "tempo": "medium",
+    "mood": "happy",
+    "density": "sparse",
+    "mode": "major",
+    "key": 0
+   }
+  },
+  {
+   "id": "friend_2_005",
+   "source": "friend_2",
+   "text": "Music for a long, sleepy train ride home",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "calm",
+    "dynamics": "soft"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "calm",
+    "dynamics": "soft"
+   }
+  },
+  {
+   "id": "friend_2_006",
+   "source": "friend_2",
+   "text": "Play really loud and fast, like you're rushing to catch a flight",
+   "mentioned": {
+    "tempo": "fast",
+    "mood": "tense",
+    "density": "dense",
+    "dynamics": "loud"
+   },
+   "intended": {
+    "tempo": "fast",
+    "mood": "tense",
+    "density": "dense",
+    "dynamics": "loud"
+   }
+  },
+  {
+   "id": "friend_2_007",
+   "source": "friend_2",
+   "text": "A gentle lullaby with high, delicate notes",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "calm",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "high"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "calm",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "high"
+   }
+  },
+  {
+   "id": "friend_2_008",
+   "source": "friend_2",
+   "text": "Something moody and dark in the lower keys",
+   "mentioned": {
+    "mood": "sad",
+    "register": "low",
+    "mode": "minor"
+   },
+   "intended": {
+    "mood": "sad",
+    "register": "low",
+    "mode": "minor"
+   }
+  },
+  {
+   "id": "friend_2_009",
+   "source": "friend_2",
+   "text": "A chill, mid-tempo track for sipping chai on the balcony while it rains",
+   "mentioned": {
+    "tempo": "medium",
+    "mood": "calm",
+    "dynamics": "soft"
+   },
+   "intended": {
+    "tempo": "medium",
+    "mood": "calm",
+    "dynamics": "soft"
+   }
+  },
+  {
+   "id": "friend_2_010",
+   "source": "friend_2",
+   "text": "Give me lots of energy and tons of notes, super joyful",
+   "mentioned": {
+    "tempo": "fast",
+    "mood": "happy",
+    "density": "dense",
+    "dynamics": "loud"
+   },
+   "intended": {
+    "tempo": "fast",
+    "mood": "happy",
+    "density": "dense",
+    "dynamics": "loud"
+   }
+  },
+  {
+   "id": "friend_2_011",
+   "source": "friend_2",
+   "text": "A quiet, lonely piece in A minor",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "sad",
+    "density": "sparse",
+    "dynamics": "soft",
+    "mode": "minor",
+    "key": 9
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "sad",
+    "density": "sparse",
+    "dynamics": "soft",
+    "mode": "minor",
+    "key": 9
+   }
+  },
+  {
+   "id": "friend_2_012",
+   "source": "friend_2",
+   "text": "Something that sounds like waiting nervously for exam results",
+   "mentioned": {
+    "tempo": "medium",
+    "mood": "tense",
+    "density": "moderate",
+    "mode": "minor"
+   },
+   "intended": {
+    "tempo": "medium",
+    "mood": "tense",
+    "density": "moderate",
+    "mode": "minor"
+   }
+  },
+  {
+   "id": "friend_2_013",
+   "source": "friend_2",
+   "text": "Just a normal, pleasant tune right in the middle of the keyboard",
+   "mentioned": {
+    "tempo": "medium",
+    "mood": "happy",
+    "density": "moderate",
+    "dynamics": "moderate",
+    "register": "mid"
+   },
+   "intended": {
+    "tempo": "medium",
+    "mood": "happy",
+    "density": "moderate",
+    "dynamics": "moderate",
+    "register": "mid"
+   }
+  },
+  {
+   "id": "friend_2_014",
+   "source": "friend_2",
+   "text": "Play something dreamy and light, barely touching the keys",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "calm",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "high"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "calm",
+    "density": "sparse",
+    "dynamics": "soft",
+    "register": "high"
+   }
+  },
+  {
+   "id": "friend_2_015",
+   "source": "friend_2",
+   "text": "An exciting, fast-paced melody in G major for a road trip",
+   "mentioned": {
+    "tempo": "fast",
+    "mood": "happy",
+    "density": "dense",
+    "mode": "major",
+    "key": 7
+   },
+   "intended": {
+    "tempo": "fast",
+    "mood": "happy",
+    "density": "dense",
+    "mode": "major",
+    "key": 7
+   }
+  },
+  {
+   "id": "friend_2_016",
+   "source": "friend_2",
+   "text": "Deep, rumbling, uneasy vibes—like walking down an empty street at 2 AM",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "tense",
+    "density": "sparse",
+    "register": "low",
+    "mode": "minor"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "tense",
+    "density": "sparse",
+    "register": "low",
+    "mode": "minor"
+   }
+  },
+  {
+   "id": "friend_2_017",
+   "source": "friend_2",
+   "text": "A bittersweet goodbye at the airport, not too loud",
+   "mentioned": {
+    "tempo": "slow",
+    "mood": "sad",
+    "dynamics": "soft"
+   },
+   "intended": {
+    "tempo": "slow",
+    "mood": "sad",
+    "dynamics": "soft"
+   }
+  },
+  {
+   "id": "friend_2_018",
+   "source": "friend_2",
+   "text": "Something busy and playful, jumping around the higher notes",
+   "mentioned": {
+    "tempo": "fast",
+    "mood": "happy",
+    "density": "dense",
+    "register": "high",
+    "mode": "major"
+   },
+   "intended": {
+    "tempo": "fast",
+    "mood": "happy",
+    "density": "dense",
+    "register": "high",
+    "mode": "major"
+   }
+  },
+  {
+   "id": "friend_2_019",
+   "source": "friend_2",
+   "text": "Warm, steady music in F major for cooking dinner with friends",
+   "mentioned": {
+    "tempo": "medium",
+    "mood": "happy",
+    "density": "moderate",
+    "dynamics": "moderate",
+    "mode": "major",
+    "key": 5
+   },
+   "intended": {
+    "tempo": "medium",
+    "mood": "happy",
+    "density": "moderate",
+    "dynamics": "moderate",
+    "mode": "major",
+    "key": 5
    }
   }
  ]

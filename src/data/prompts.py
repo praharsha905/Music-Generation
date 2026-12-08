@@ -109,9 +109,10 @@ class Prompt:
     text: str
     mentioned: dict[str, Any] = field(default_factory=dict)   # attribute -> class label (or key root)
     split: str = "train"
+    source: str = "template"                                   # template / author / friend_N
 
     def to_dict(self) -> dict[str, Any]:
-        return {"text": self.text, "mentioned": self.mentioned, "split": self.split}
+        return {"text": self.text, "mentioned": self.mentioned, "split": self.split, "source": self.source}
 
 
 def build_prompt(
@@ -166,11 +167,19 @@ def build_prompt(
     return Prompt(" ".join(text.split()), mentioned, split)
 
 
-def load_freeform_prompts(path: str | Path = FREEFORM_PATH) -> list[Prompt]:
-    """Author-written human-style prompts with gold labels for the attributes they imply."""
+def load_freeform_prompts(path: str | Path = FREEFORM_PATH, sources: set[str] | None = None) -> list[Prompt]:
+    """Human-style test prompts with gold labels for the attributes they state or imply.
+
+    ``sources`` filters by writer: {"author"} for author-written, or e.g. {"friend_1", "friend_2"}
+    for independently written prompts (see scripts/import_freeform.py).
+    """
     with Path(path).open(encoding="utf-8") as f:
         data = json.load(f)
-    return [Prompt(item["text"], item["mentioned"], "freeform") for item in data["prompts"]]
+    prompts = [
+        Prompt(item["text"], item["mentioned"], "freeform", item.get("source", "author"))
+        for item in data["prompts"]
+    ]
+    return [p for p in prompts if sources is None or p.source in sources]
 
 
 def mentioned_targets(prompt: Prompt) -> dict[str, int]:

@@ -1,0 +1,60 @@
+1.
+Prompt: "Play something slow and peaceful, like the music you'd want on while watching rain outside your window."
+Speed: slow | Mood: calm | Busy: sparse | Loudness: soft | Pitch: mid | Key: -
+2.
+Prompt: "I need something cheerful and bouncy to kick-start my morning."
+Speed: fast | Mood: happy | Busy: busy | Loudness: medium | Pitch: high | Key: C major
+3.
+Prompt: "A really emotional, sad piano piece that feels like saying goodbye to someone."
+Speed: slow | Mood: sad | Busy: sparse | Loudness: soft | Pitch: low | Key: A minor
+4.
+Prompt: "Something intense and dramatic, like the music playing during a big movie confrontation."
+Speed: fast | Mood: tense | Busy: busy | Loudness: loud | Pitch: high | Key: D minor
+5.
+Prompt: "A gentle little tune for winding down after a long and exhausting day."
+Speed: slow | Mood: calm | Busy: sparse | Loudness: soft | Pitch: high | Key: -
+6.
+Prompt: "Give me something energetic and joyful that makes me want to jump out of my chair."
+Speed: fast | Mood: happy | Busy: busy | Loudness: loud | Pitch: mid | Key: G major
+7.
+Prompt: "Something melancholic for a lonely evening, but not overwhelmingly dramatic."
+Speed: slow | Mood: sad | Busy: medium | Loudness: soft | Pitch: mid | Key: E minor
+8.
+Prompt: "Music that feels like waiting nervously for some really important news."
+Speed: medium | Mood: tense | Busy: medium | Loudness: medium | Pitch: low | Key: minor
+9.
+Prompt: "A light and sweet melody for a relaxed Sunday afternoon."
+Speed: medium | Mood: happy | Busy: sparse | Loudness: soft | Pitch: high | Key: F major
+10.
+Prompt: "Make it lively and playful, something that feels like running through a busy city."
+Speed: fast | Mood: happy | Busy: busy | Loudness: medium | Pitch: high | Key: -
+11.
+Prompt: "I'd love something warm and comforting to listen to before falling asleep."
+Speed: slow | Mood: calm | Busy: medium | Loudness: soft | Pitch: low | Key: D major
+12.
+Prompt: "A quiet, heartbreaking melody that captures the feeling of missing old memories."
+Speed: slow | Mood: sad | Busy: sparse | Loudness: soft | Pitch: low | Key: C minor
+13.
+Prompt: "Something fast and suspenseful, as if something unexpected is about to happen."
+Speed: fast | Mood: tense | Busy: busy | Loudness: loud | Pitch: high | Key: E minor
+14.
+Prompt: "Play something smooth and relaxing that I can keep in the background while studying."
+Speed: medium | Mood: calm | Busy: medium | Loudness: soft | Pitch: mid | Key: -
+15.
+Prompt: "A soft, cheerful melody that reminds me of childhood summers."
+Speed: slow | Mood: happy | Busy: sparse | Loudness: soft | Pitch: high | Key: G major
+16.
+Prompt: "I want a powerful, uplifting tune that feels like celebrating a huge achievement."
+Speed: fast | Mood: happy | Busy: medium | Loudness: loud | Pitch: high | Key: B-flat major
+17.
+Prompt: "Something emotional and thoughtful for a quiet journey back home."
+Speed: medium | Mood: sad | Busy: medium | Loudness: soft | Pitch: mid | Key: minor
+18.
+Prompt: "A mysterious and slightly unsettling melody, like walking alone through a foggy forest."
+Speed: slow | Mood: tense | Busy: sparse | Loudness: soft | Pitch: low | Key: F-sharp minor
+19.
+Prompt: "Create something bright and exciting that sounds like the beginning of a new adventure."
+Speed: medium | Mood: happy | Busy: busy | Loudness: medium | Pitch: mid | Key: A major
+20.
+Prompt: "Something peaceful and flowing to help me concentrate on a creative project."
+Speed: medium | Mood: calm | Busy: sparse | Loudness: soft | Pitch: mid | Key: -

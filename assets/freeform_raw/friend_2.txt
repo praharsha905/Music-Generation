@@ -1,0 +1,20 @@
+* Prompt: "A slow, heartbroken tune for staring out the window at night" Speed: slow | Mood: sad | Busy: sparse | Loudness: soft | Pitch: - | Key: minor
+* Prompt: "Play something bright and bouncy to start my morning right" Speed: fast | Mood: happy | Busy: - | Loudness: - | Pitch: high | Key: major
+* Prompt: "Background piano for studying late at night, nothing too distracting" Speed: slow | Mood: calm | Busy: sparse | Loudness: soft | Pitch: - | Key: -
+* Prompt: "Something tense and heavy in D minor, like a big plot twist is about to happen" Speed: - | Mood: tense | Busy: - | Loudness: loud | Pitch: low | Key: D minor
+* Prompt: "Just a simple, cheerful little melody in C major" Speed: medium | Mood: happy | Busy: sparse | Loudness: - | Pitch: - | Key: C major
+* Prompt: "Music for a long, sleepy train ride home" Speed: slow | Mood: calm | Busy: - | Loudness: soft | Pitch: - | Key: -
+* Prompt: "Play really loud and fast, like you're rushing to catch a flight" Speed: fast | Mood: tense | Busy: busy | Loudness: loud | Pitch: - | Key: -
+* Prompt: "A gentle lullaby with high, delicate notes" Speed: slow | Mood: calm | Busy: sparse | Loudness: soft | Pitch: high | Key: -
+* Prompt: "Something moody and dark in the lower keys" Speed: - | Mood: sad | Busy: - | Loudness: - | Pitch: low | Key: minor
+* Prompt: "A chill, mid-tempo track for sipping chai on the balcony while it rains" Speed: medium | Mood: calm | Busy: - | Loudness: soft | Pitch: - | Key: -
+* Prompt: "Give me lots of energy and tons of notes, super joyful" Speed: fast | Mood: happy | Busy: busy | Loudness: loud | Pitch: - | Key: -
+* Prompt: "A quiet, lonely piece in A minor" Speed: slow | Mood: sad | Busy: sparse | Loudness: soft | Pitch: - | Key: A minor
+* Prompt: "Something that sounds like waiting nervously for exam results" Speed: medium | Mood: tense | Busy: medium | Loudness: - | Pitch: - | Key: minor
+* Prompt: "Just a normal, pleasant tune right in the middle of the keyboard" Speed: medium | Mood: happy | Busy: medium | Loudness: medium | Pitch: mid | Key: -
+* Prompt: "Play something dreamy and light, barely touching the keys" Speed: slow | Mood: calm | Busy: sparse | Loudness: soft | Pitch: high | Key: -
+* Prompt: "An exciting, fast-paced melody in G major for a road trip" Speed: fast | Mood: happy | Busy: busy | Loudness: - | Pitch: - | Key: G major
+* Prompt: "Deep, rumbling, uneasy vibes—like walking down an empty street at 2 AM" Speed: slow | Mood: tense | Busy: sparse | Loudness: - | Pitch: low | Key: minor
+* Prompt: "A bittersweet goodbye at the airport, not too loud" Speed: slow | Mood: sad | Busy: - | Loudness: soft | Pitch: - | Key: -
+* Prompt: "Something busy and playful, jumping around the higher notes" Speed: fast | Mood: happy | Busy: busy | Loudness: - | Pitch: high | Key: major
+* Prompt: "Warm, steady music in F major for cooking dinner with friends" Speed: medium | Mood: happy | Busy: medium | Loudness: medium | Pitch: - | Key: F major

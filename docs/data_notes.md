@@ -80,9 +80,15 @@ Three serializations of the same quantized notes (shared bins: tempo 40–200 BP
   so evaluation needs **no text parser** (v1 re-parsed prompts with the same synonym lists).
 - Train and test use **disjoint synonyms** (checked at word level — no shared word, including
   hyphenated parts) and **disjoint sentence frames**.
-- **Free-form test set** (`assets/prompts_freeform_test.json`): 60 author-written human-style prompts
-  with gold labels only for the attributes each one clearly implies (mood 42, tempo 31, mode 26,
-  key 23, dynamics 20, density 13, register 8). Many use everyday words (50/60 contain at least one
-  training synonym such as "slow" or "sad") and indirect descriptions ("for a rainy night",
-  "to help me fall asleep"). Limitation to report: written by the authors, not crowd-sourced;
-  ideally 2–3 other people review/extend it.
+- **Free-form test set** (`assets/prompts_freeform_test.json`, 100 prompts), two parts:
+  - **author** (60): written by the authors, gold labels only for attributes each prompt clearly
+    implies (mood 42, tempo 31, mode 26, key 23, dynamics 20, density 13, register 8).
+  - **independent** (40): written by two volunteers (`friend_1`, `friend_2`, 20 each) who were given
+    no example wording beyond two short examples, wrote alone, and labelled their own intent.
+    Raw answers are kept verbatim in `assets/freeform_raw/`; `scripts/import_freeform.py` converts them.
+  - One objective rule for all writers: a **key root counts only if the text names it**
+    (13 of friend_1's key roots were dropped, e.g. "cheerful and bouncy" labelled C major);
+    major/minor is kept as labelled. Writers' full answers are stored under `intended`.
+  - Report adherence separately for author vs independent prompts; the independent subset is the
+    stronger evidence. Many prompts use everyday words that also occur in training synonyms
+    ("slow", "sad"), which is realistic and should be stated.

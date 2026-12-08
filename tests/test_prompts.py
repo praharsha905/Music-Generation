@@ -79,3 +79,18 @@ def test_freeform_prompts_load_and_are_valid():
     for p in prompts:
         t = mentioned_targets(p)          # raises if a label is not a valid class
         assert any(v >= 0 for v in t.values()), p.text
+
+
+def test_freeform_sources_and_key_rule():
+    from scripts.import_freeform import key_named_in_text, parse_key
+
+    authors = load_freeform_prompts(sources={"author"})
+    independent = [p for p in load_freeform_prompts() if p.source != "author"]
+    assert len(authors) == 60 and len(independent) >= 40
+    assert parse_key("B-flat major") == (10, "major") and parse_key("F-sharp minor") == (6, "minor")
+    assert parse_key("minor") == (None, "minor") and parse_key("-") == (None, None)
+    assert key_named_in_text("a tune in F# minor", 6) and key_named_in_text("in B-flat major", 10)
+    assert not key_named_in_text("cheerful and bouncy", 0)
+    for p in independent:  # a key root only counts when the text names it
+        if "key" in p.mentioned:
+            assert key_named_in_text(p.text, p.mentioned["key"]), p.text
