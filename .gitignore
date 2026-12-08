@@ -1,19 +1,29 @@
-.venv/
+# Python
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
 .pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Data, outputs, checkpoints (regenerated; never committed)
 /data/
 /outputs/
 /checkpoints/
+/_v1_outputs/
 *.mid
+*.midi
 *.wav
 *.npz
 *.pt
-paper/*.aux
-paper/*.bbl
-paper/*.blg
-paper/*.log
-paper/*.out
-paper/*.pdf
-!paper/figures/*.pdf
+
+# Notebooks
+.ipynb_checkpoints/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.synctex.gz

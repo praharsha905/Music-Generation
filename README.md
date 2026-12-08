@@ -1,42 +1,70 @@
-# Text-MA-LSTM: Natural Language to Multi-Track Pop Music Generation
+# Text-MA-LSTM (v2)
 
-An end-to-end **Text-to-Symbolic-Music** research codebase and IEEE conference paper pipeline combining **grounded NLP prompt encoding** with a **Metric- & Track-Aware Attention-LSTM (`Text-MA-LSTM`)** using **Compound REMI+ (`CP-REMI+`)** tokenization, **FiLM + Cross-Attention conditioning**, **Classifier-Free Guidance (CFG)**, and **Best-of-$N$ reranking**.
+Natural-language prompt → multi-track symbolic music (MIDI), using an LSTM-based decoder
+with persistent text conditioning. Trained on POP909 (melody / bridge / piano tracks).
 
-## Project Structure
+> **v2 is a from-scratch rebuild** on branch `v2`. The original v1 code stays on `main`.
+> Workflow: **build → tune for the best real results → write the IEEE paper.**
 
-- `configs/` — YAML experiment definitions for all 5 models (`M1`–`M5`) and ablations
-- `src/data/` — POP909/EMOPIA downloaders, pure-Python `mido` parser, Flat-Event & `CP-REMI+` tokenizers, leak-free song splits, and paraphrase-safe prompt generation
-- `src/models/` — NLP encoders (`Bi-LSTM`, `DistilBERT/MiniLM` + multi-task attribute head) and music decoders (`M1`–`M5`)
-- `src/training/` — Mixed-precision `fp16` trainer with CFG dropout, InfoNCE contrastive alignment, scheduled sampling, and early stopping
-- `src/inference/` — Grammar-constrained Top-$p$ + CFG generator, Best-of-$N$ musicality reranker, and FluidSynth `.wav` renderer
-- `src/evaluation/` — Objective musical metrics, prompt adherence & forgetting curves, 95% bootstrap CIs, and automated IEEE `.pdf`/`.tex` artifact generators
-- `scripts/` — CLI entrypoints (`prepare_data.py`, `train_experiment.py`, `evaluate_suite.py`, `smoke_test.py`)
-- `app/` — User-facing `text -> .mid / .wav` generation CLI
-- `notebooks/` — Google Colab / Kaggle GPU master notebook
-- `paper/` — IEEEtran two-column conference paper (`main.tex`, `references.bib`)
+## Methodology (v2)
 
-## Quick Start
+**Data (POP909, Phase 1)**
+- Whole-song 80/10/10 split *before* windowing (no leakage); full songs kept (no 64-bar cut).
+- Bars aligned to POP909's annotated downbeats; key/mode from POP909's human key annotations.
+- Attributes (tempo, key/mode, density, dynamics, register, mood) labelled **per 8-bar segment**,
+  so every training window gets labels that describe *that* window.
+- Reproducible train-only augmentation (pitch transposition −5…+6) with per-worker RNG streams.
 
-1. **Create virtual environment & install dependencies:**
-   ```bash
-   python -m venv .venv
-   # Windows PowerShell:
-   .\.venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
-   ```
-2. **Run end-to-end smoke test (no external dataset download needed):**
-   ```bash
-   python scripts/smoke_test.py
-   ```
-3. **Prepare POP909 / EMOPIA dataset (on Colab/Kaggle or local):**
-   ```bash
-   python scripts/prepare_data.py --download --data-dir data/raw --out-dir data/processed
-   ```
-4. **Train proposed model (`M4`):**
-   ```bash
-   python scripts/train_experiment.py --config configs/m4_text_ma_lstm.yaml
-   ```
-5. **Generate music from natural language:**
-   ```bash
-   python app/generate_cli.py --checkpoint outputs/m4/best.pt --prompt "A slow melancholic pop ballad in A minor with gentle piano chords" --out outputs/sample.mid
-   ```
+**Representation** — CP-REMI+ compound tokens `(event, position/tempo, track, pitch, duration, velocity)`;
+flat event tokens for the M1 baseline.
+
+**Text** — templated prompts with disjoint train/test wording, plus a separate free-form
+(human-style) test prompt set.
+
+**Models** (identical splits, comparable parameter counts)
+
+| ID | Representation | Decoder | Conditioning | Purpose |
+|----|----------------|---------|--------------|---------|
+| M1 | Flat events | LSTM | initial state | classic baseline |
+| M2 | CP-REMI+ | LSTM | concat | representation gain (vs M1) |
+| M3 | CP-REMI+ | GRU | concat | LSTM vs GRU |
+| M4 | CP-REMI+ | **MA-LSTM** | FiLM + cross-attention + CFG | proposed Text-MA-LSTM |
+| M4-A | CP-REMI+ | MA-LSTM | attribute embeddings (no text encoder) | does language matter? |
+| M5 | CP-REMI+ | Transformer | FiLM + cross-attention + CFG | matched Transformer benchmark |
+
+Plus one-at-a-time ablations of M4 (no FiLM, no cross-attn, no CFG, no aux losses, frozen encoder).
+
+**Fair inference** — the same decoding settings (temperature, top-p, grammar masks, CFG where
+supported, Best-of-N) for every model; results reported with and without the reranker.
+
+**Evaluation** — NLL per note (comparable across representations), musical metrics, prompt adherence,
+forgetting curve over bars, memorization/overlap vs training set, 3 seeds with bootstrap CIs,
+listening test.
+
+**Phase 2** — pretrain on a filtered Lakh MIDI subset, fine-tune on POP909.
+
+## Build roadmap
+
+- [x] 0. Repository skeleton, config system, utilities
+- [ ] 1. POP909 download + annotation-aware MIDI parsing
+- [ ] 2. Segment-level attribute extraction
+- [ ] 3. Tokenizers (CP-REMI+, flat)
+- [ ] 4. Text prompts (templated + free-form test set)
+- [ ] 5. Dataset building, windowing, augmentation
+- [ ] 6. Text encoders + attribute-only encoder
+- [ ] 7. Music decoders M1–M5
+- [ ] 8. Losses + resumable trainer
+- [ ] 9. Unified inference (CFG, masks, Best-of-N)
+- [ ] 10. Evaluation, statistics, paper exports
+- [ ] 11. Colab notebook
+- [ ] Phase 2: Lakh pretraining
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+pytest                                   # or: python tests/run_without_pytest.py
+```
+
+Config overrides use dotted keys, e.g. `seed=43 train.lr=3e-4`.
+In YAML, write floats with a dot (`1.0e-3`, not `1e-3`) so they parse as numbers.
