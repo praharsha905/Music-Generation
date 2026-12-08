@@ -222,7 +222,8 @@ def train(cfg: dict, run_dir: str | Path, resume: bool = True, device: str = "au
         improved = val["nll_per_note"] < best - 1e-4
         if improved:
             best, bad_epochs = val["nll_per_note"], 0
-            _atomic_save({"model": model.state_dict(), "config": cfg, "epoch": epoch, "val": val}, best_path)
+            _atomic_save({"model": model.state_dict(), "config": cfg, "epoch": epoch, "val": val,
+                          "thresholds": train_ds.thresholds.to_dict()}, best_path)
         else:
             bad_epochs += 1
         _atomic_save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
