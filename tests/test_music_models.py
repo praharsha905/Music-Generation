@@ -122,7 +122,8 @@ def test_decoders_are_causal():
     text = BiLSTMTextEncoder(32, n_buckets=64, emb_dim=16).eval()(["x", "y"])
     x = torch.randn(2, 10, 32)
     x2 = x.clone()
-    x2[:, 7:] += 1.0
+    # Random change (a constant shift would be removed by LayerNorm and could leave outputs equal).
+    x2[:, 7:] += torch.randn_like(x2[:, 7:])
     for name, dec in _tiny_decoders().items():
         dec.eval()
         with torch.no_grad():
