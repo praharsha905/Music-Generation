@@ -50,7 +50,7 @@ listening test.
 - [x] 2. Segment-level attribute extraction
 - [x] 3. Tokenizers (CP-REMI+, REMI-flat, MIDI-like)
 - [x] 4. Text prompts (templated + free-form test set)
-- [ ] 5. Dataset building, windowing, augmentation
+- [x] 5. Dataset building, windowing, augmentation
 - [ ] 6. Text encoders + attribute-only encoder
 - [ ] 7. Music decoders M1–M5
 - [ ] 8. Losses + resumable trainer
@@ -63,6 +63,7 @@ listening test.
 
 ```bash
 pip install -r requirements.txt
+python scripts/prepare_data.py --download   # POP909 -> data/processed/pop909 (~2 min, resumable)
 pytest                                   # or: python tests/run_without_pytest.py
 ```
 

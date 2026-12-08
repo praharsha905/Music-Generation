@@ -92,3 +92,30 @@ Three serializations of the same quantized notes (shared bins: tempo 40–200 BP
   - Report adherence separately for author vs independent prompts; the independent subset is the
     stronger evidence. Many prompts use everyday words that also occur in training synonyms
     ("slow", "sad"), which is realistic and should be stated.
+
+## Processed dataset (Step 5, scripts/prepare_data.py → data/processed/pop909, 17 MB)
+- Whole-song split with seed 42 over the 857 4/4 songs: **686 train / 86 val / 85 test**
+  (`split.json`). Split happens before parsing-derived decisions; 0 songs failed.
+- Attribute thresholds refit on the **training songs only** (`thresholds.json`):
+  tempo 68 / 85 BPM, onsets per bar 12.5 / 16.38, velocity 80.17 / 89.64, melody pitch 67.9 / 73.23.
+
+| Split | Songs | Bars | Notes | CP-REMI+ tokens | MIDI-like | REMI-flat |
+|---|---|---|---|---|---|---|
+| train | 686 | 56,908 | 1,161,829 | 1.22 M | 3.90 M | 5.25 M |
+| val | 86 | 6,866 | 140,111 | 0.15 M | 0.47 M | 0.63 M |
+| test | 85 | 7,261 | 147,254 | 0.15 M | 0.49 M | 0.66 M |
+
+- Windows are whole bars that fit 512 tokens (BOS + TEMPO prefix on every window). Train windows
+  start every 8 bars (or sooner when windows are short, so no bar is ever skipped); val/test
+  windows do not overlap. Every bar of every song is covered (tested).
+
+| Tokenizer | Train windows | Val | Test | Bars per window (median) |
+|---|---|---|---|---|
+| CP-REMI+ | 6,149 | 341 | 354 | 22 |
+| MIDI-like | 8,939 | 1,032 | 1,090 | 6 |
+| REMI-flat | 11,858 | 1,429 | 1,495 | 4–5 |
+
+- Each example: labels computed for exactly its bars; train prompts and transpositions are random
+  but reproducible per (seed, epoch, index), independent of DataLoader workers (fixes v1's
+  `hash()` and duplicated-worker-RNG bugs); val/test use one fixed prompt per window in test wording.
+- Building is resumable (per-song cache), which matters on Colab.

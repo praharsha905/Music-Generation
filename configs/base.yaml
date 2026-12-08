@@ -17,3 +17,10 @@ data:
   beats_per_bar: 4           # POP909 is 4/4
   max_bars: null             # null = keep full songs
   segment_bars: 8            # attributes are labelled per 8-bar segment
+
+dataset:
+  max_seq_len: 512           # tokens per window incl. BOS+TEMPO prefix
+  max_window_bars: 32
+  train_hop_bars: 8          # train windows start every 8 bars (overlapping); val/test do not overlap
+  transpose_range: [-5, 6]   # train-only, clipped so every note stays on the piano
+  p_mention: 0.7             # probability that a prompt mentions each attribute

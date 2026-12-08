@@ -1,0 +1,38 @@
+{
+  "cp_remi/train": {
+    "windows": 6149,
+    "bars_per_window_median": 22.0
+  },
+  "cp_remi/val": {
+    "windows": 341,
+    "bars_per_window_median": 21.0
+  },
+  "cp_remi/test": {
+    "windows": 354,
+    "bars_per_window_median": 20.0
+  },
+  "midi_like/train": {
+    "windows": 8939,
+    "bars_per_window_median": 6.0
+  },
+  "midi_like/val": {
+    "windows": 1032,
+    "bars_per_window_median": 6.0
+  },
+  "midi_like/test": {
+    "windows": 1090,
+    "bars_per_window_median": 6.0
+  },
+  "remi_flat/train": {
+    "windows": 11858,
+    "bars_per_window_median": 4.0
+  },
+  "remi_flat/val": {
+    "windows": 1429,
+    "bars_per_window_median": 5.0
+  },
+  "remi_flat/test": {
+    "windows": 1495,
+    "bars_per_window_median": 5.0
+  }
+}
