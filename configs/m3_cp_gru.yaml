@@ -1,0 +1,5 @@
+# M3 - as M2 but GRU, width raised to match M2's parameter count (LSTM vs GRU).
+base: m2_cp_lstm.yaml
+model:
+  d_model: 576
+  decoder: {type: gru, n_layers: 3, conditioning: concat, dropout: 0.1}

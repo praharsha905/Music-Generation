@@ -1,0 +1,6 @@
+# M4-A - identical to M4 but the prompt is replaced by its mentioned attributes (no language).
+# M4 vs M4-A measures what natural language understanding adds.
+base: m4_text_ma_lstm.yaml
+model:
+  text_encoder: {type: attributes}
+  attribute_heads: false

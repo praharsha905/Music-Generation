@@ -1,0 +1,11 @@
+# M1 - classic baseline: MIDI-like events (no bar/position tokens), LSTM, prompt only sets the
+# initial state, frozen DistilBERT, no auxiliary losses, no classifier-free guidance.
+base: base.yaml
+model:
+  representation: midi_like
+  d_model: 480
+  text_encoder: {type: pretrained, model_name: distilbert-base-uncased, unfreeze_last_n: 0}
+  decoder: {type: lstm, n_layers: 3, conditioning: init, dropout: 0.1}
+  cfg_dropout: 0.0
+  attribute_heads: false
+  contrastive_dim: 0

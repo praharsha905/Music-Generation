@@ -1,0 +1,15 @@
+# M4 - proposed Text-MA-LSTM: residual LSTM layers with FiLM in every layer, gated causal
+# self-attention in the last layer, gated cross-attention to the prompt tokens in every layer,
+# DistilBERT with the last 2 layers fine-tuned, auxiliary attribute + contrastive losses,
+# classifier-free guidance. Width chosen to match M2's parameter count.
+base: base.yaml
+model:
+  representation: cp_remi
+  d_model: 384
+  phrase_len: 8
+  text_encoder: {type: pretrained, model_name: distilbert-base-uncased, unfreeze_last_n: 2}
+  decoder: {type: ma_lstm, n_layers: 3, n_heads: 8, self_attn_layers: [2], cross_attention: true,
+            film: true, dropout: 0.1}
+  cfg_dropout: 0.15
+  attribute_heads: true
+  contrastive_dim: 128
