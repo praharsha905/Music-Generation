@@ -73,10 +73,17 @@ class PretrainedTextEncoder(_NullMixin):
         super().__init__()
         try:
             from transformers import AutoModel, AutoTokenizer
+            from transformers.utils import logging as hf_logging
         except ImportError as exc:  # no silent fallback: experiments must use the encoder they name
             raise ImportError("PretrainedTextEncoder needs `pip install transformers`") from exc
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        self.backbone = AutoModel.from_pretrained(model_name)
+        # The checkpoint's unused pretraining head (vocab_* weights) triggers a noisy load report.
+        previous = hf_logging.get_verbosity()
+        hf_logging.set_verbosity_error()
+        try:
+            self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+            self.backbone = AutoModel.from_pretrained(model_name)
+        finally:
+            hf_logging.set_verbosity(previous)
         self.max_length = max_length
         hidden = self.backbone.config.hidden_size if hasattr(self.backbone.config, "hidden_size") else self.backbone.config.dim
         self.proj = nn.Sequential(nn.Linear(hidden, d_model), nn.LayerNorm(d_model))

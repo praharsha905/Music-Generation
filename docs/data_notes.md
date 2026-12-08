@@ -119,3 +119,16 @@ Three serializations of the same quantized notes (shared bins: tempo 40–200 BP
   but reproducible per (seed, epoch, index), independent of DataLoader workers (fixes v1's
   `hash()` and duplicated-worker-RNG bugs); val/test use one fixed prompt per window in test wording.
 - Building is resumable (per-song cache), which matters on Colab.
+
+## Model sizes (Step 7, scripts/count_params.py, verified on Windows)
+| Model | Core params (embedding + decoder + head, matched) | Trainable | Text encoder | Total |
+|---|---|---|---|---|
+| M1 MIDI-like LSTM (d=480) | 7.50 M | 7.87 M | 66.73 M (frozen DistilBERT) | 74.23 M |
+| M2 CP-REMI+ LSTM (d=512) | 7.28 M | 7.67 M | 66.76 M (frozen) | 74.04 M |
+| M3 CP-REMI+ GRU (d=576) | 7.19 M | 7.64 M | 66.81 M (frozen) | 74.00 M |
+| M4 Text-MA-LSTM (d=384) | 7.09 M | 22.66 M | 66.66 M (last 2 layers tuned) | 74.85 M |
+| M4-A attributes only | 7.09 M | 7.51 M | 0.02 M | 7.51 M |
+| M5 Transformer (d=256, 6 layers) | 7.53 M | 22.57 M | 66.56 M (last 2 layers tuned) | 74.76 M |
+
+Core sizes are within 3.5% of each other. M4/M5 have ~15 M more *trainable* parameters because the
+last two DistilBERT layers are fine-tuned; the frozen-encoder ablation of M4 controls for this.

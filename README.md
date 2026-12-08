@@ -52,7 +52,7 @@ listening test.
 - [x] 4. Text prompts (templated + free-form test set)
 - [x] 5. Dataset building, windowing, augmentation
 - [x] 6. Text encoders + attribute-only encoder
-- [ ] 7. Music decoders M1–M5
+- [x] 7. Music decoders M1–M5
 - [ ] 8. Losses + resumable trainer
 - [ ] 9. Unified inference (CFG, masks, Best-of-N)
 - [ ] 10. Evaluation, statistics, paper exports
