@@ -60,9 +60,11 @@ def main() -> None:
     device = get_device(args.device)
     model, thresholds, _ = load_model(args.checkpoint, device)
     gen = Generator(model, thresholds, device)
+    attrs = parse_attrs(args.attrs)
     cfg = GenerationConfig(max_bars=args.bars, temperature=args.temperature, top_p=args.top_p,
-                           cfg_scale=args.cfg_scale, best_of_n=args.best_of, rerank=not args.no_rerank, seed=args.seed)
-    result = gen.generate(args.prompt, parse_attrs(args.attrs), cfg)
+                           cfg_scale=args.cfg_scale, best_of_n=args.best_of, rerank=not args.no_rerank,
+                           rerank_with_labels=attrs is not None, seed=args.seed)
+    result = gen.generate(args.prompt, attrs, cfg)
     best = result["best"]
     out = save_candidate(best, args.out)
     print(f"saved {out} | {len(best.notes)} notes, {best.n_bars} bars, {best.tempo_bpm:.0f} BPM")

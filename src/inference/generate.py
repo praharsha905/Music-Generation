@@ -39,6 +39,7 @@ class GenerationConfig:
     cfg_scale: float = 2.0           # 1.0 = no guidance; ignored for models trained without prompt dropout
     best_of_n: int = 4
     rerank: bool = True
+    rerank_with_labels: bool = False  # True only when the user supplies attributes (never for fair evaluation)
     max_notes_per_bar: int = 48
     seed: int = 0
 
@@ -120,7 +121,7 @@ class Generator:
             notes, tempo = self.tok.decode(seq)
             song = song_from_notes(notes, tempo, nb)
             c = Candidate(notes, tempo, song.n_bars, seq)
-            c.scores = score_candidate(song, mentioned or {}, self.thresholds)
+            c.scores = score_candidate(song, mentioned or {}, self.thresholds, cfg.rerank_with_labels)
             cands.append(c)
         best = max(range(n), key=lambda i: cands[i].scores["score"]) if cfg.rerank else 0
         return {"best": cands[best], "best_index": best, "candidates": cands, "config": asdict(cfg),
