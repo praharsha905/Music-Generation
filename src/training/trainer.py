@@ -21,7 +21,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from src.data.dataset import MusicTextDataset, collate, to_torch
-from src.models.text_to_music import TextToMusic, count_parameters
+from src.models.text_to_music import TextToMusic, compact_state_dict, count_parameters, load_compact_state_dict
 from src.training.losses import attribute_loss, contrastive_loss, music_loss, nll_per_note
 from src.utils import get_device, get_logger, save_json, seed_worker, set_seed
 
@@ -172,7 +172,7 @@ def train(cfg: dict, run_dir: str | Path, resume: bool = True, device: str = "au
     last_path, best_path = run_dir / "last.pt", run_dir / "best.pt"
     if resume and last_path.exists():
         ck = torch.load(last_path, map_location="cpu", weights_only=False)  # RNG states must stay on CPU
-        model.load_state_dict(ck["model"])
+        load_compact_state_dict(model, ck["model"])
         optimizer.load_state_dict(ck["optimizer"])
         scheduler.load_state_dict(ck["scheduler"])
         scaler.load_state_dict(ck["scaler"])
@@ -222,11 +222,11 @@ def train(cfg: dict, run_dir: str | Path, resume: bool = True, device: str = "au
         improved = val["nll_per_note"] < best - 1e-4
         if improved:
             best, bad_epochs = val["nll_per_note"], 0
-            _atomic_save({"model": model.state_dict(), "config": cfg, "epoch": epoch, "val": val,
+            _atomic_save({"model": compact_state_dict(model), "config": cfg, "epoch": epoch, "val": val,
                           "thresholds": train_ds.thresholds.to_dict()}, best_path)
         else:
             bad_epochs += 1
-        _atomic_save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
+        _atomic_save({"model": compact_state_dict(model), "optimizer": optimizer.state_dict(),
                       "scheduler": scheduler.state_dict(), "scaler": scaler.state_dict(), "rng": _rng_state(),
                       "epoch": epoch, "best": best, "bad_epochs": bad_epochs, "history": history, "step": step,
                       "config": cfg}, last_path)
@@ -248,4 +248,7 @@ def train(cfg: dict, run_dir: str | Path, resume: bool = True, device: str = "au
                "epochs_run": len(history), "params": params, "device": device,
                "train_seconds_this_session": round(time.time() - t_start, 1)}
     save_json(summary, run_dir / "train_summary.json")
+    # A completed run only needs best.pt; last.pt (with optimizer state) is removed to save space.
+    if not tcfg.get("keep_last", False) and last_path.exists():
+        last_path.unlink()
     return summary

@@ -44,3 +44,4 @@ train:
   temperature: 0.07
   limit_train_batches: null  # set small numbers for smoke tests
   limit_val_batches: null
+  keep_last: false           # delete last.pt when a run completes (best.pt is kept)

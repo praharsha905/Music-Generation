@@ -27,7 +27,7 @@ from src.data.tokenizers import (
 from src.evaluation.metrics import song_from_notes
 from src.inference.reranker import score_candidate
 from src.models.text_encoders import ATTRIBUTE_CLASSES, TextEncoding
-from src.models.text_to_music import TextToMusic
+from src.models.text_to_music import TextToMusic, load_compact_state_dict
 
 
 @dataclass
@@ -364,7 +364,7 @@ def load_model(checkpoint: str | Path, device: str = "cpu") -> tuple[TextToMusic
     ck = torch.load(checkpoint, map_location="cpu", weights_only=False)
     cfg = ck["config"]
     model = TextToMusic(cfg["model"])
-    model.load_state_dict(ck["model"])
+    load_compact_state_dict(model, ck["model"])
     model.to(device).eval()
     th = Thresholds.from_dict(ck["thresholds"]) if "thresholds" in ck else Thresholds()
     return model, th, cfg

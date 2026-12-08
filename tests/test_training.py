@@ -91,7 +91,8 @@ def test_smoke_training_and_resume(tmp_path: Path):
     proc = tmp_path / "proc"
     build_dataset(RAW, proc, seed=42, workers=1, limit=16, log=lambda *a: None)
     cfg = load_config(ROOT / "configs" / "smoke.yaml",
-                      ["train.epochs=1", "train.limit_train_batches=4", "train.limit_val_batches=2"])
+                      ["train.epochs=1", "train.limit_train_batches=4", "train.limit_val_batches=2",
+                       "train.keep_last=true"])
     cfg["paths"]["processed_dir"] = str(proc)
     run = tmp_path / "run"
     s1 = train(cfg, run, device="cpu")
@@ -105,3 +106,31 @@ def test_smoke_training_and_resume(tmp_path: Path):
     assert [r["epoch"] for r in h2] == [0, 1] and s2["epochs_run"] == 2
     ck = torch.load(run / "best.pt", map_location="cpu", weights_only=False)
     assert "model" in ck and "config" in ck
+
+
+def test_compact_checkpoints_drop_only_frozen_weights(tmp_path: Path):
+    from src.models.text_to_music import TextToMusic, compact_state_dict, load_compact_state_dict
+    from tests.test_text_encoders import _tiny_hf_model
+
+    hf = _tiny_hf_model(tmp_path / "hf")
+    cfg = {"representation": "cp_remi", "d_model": 32,
+           "text_encoder": {"type": "pretrained", "model_name": hf, "unfreeze_last_n": 1},
+           "decoder": {"type": "lstm", "n_layers": 1, "conditioning": "concat"}}
+    torch.manual_seed(0)
+    a = TextToMusic(cfg)
+    full, compact = a.state_dict(), compact_state_dict(a)
+    dropped = set(full) - set(compact)
+    assert dropped and all(k.startswith("text_encoder.backbone.") for k in dropped)
+    assert any(k.startswith("text_encoder.backbone.") for k in compact)        # unfrozen layer kept
+    torch.manual_seed(1)
+    b = TextToMusic(cfg)                                                       # different random init
+    load_compact_state_dict(b, compact)
+    for k, v in a.state_dict().items():
+        assert torch.equal(v, b.state_dict()[k]), k                            # frozen = pretrained in both
+    bad = dict(compact)
+    bad.pop(next(k for k in compact if k.startswith("decoder.")))
+    try:
+        load_compact_state_dict(b, bad)
+    except RuntimeError:
+        return
+    raise AssertionError("missing trainable weights were not detected")

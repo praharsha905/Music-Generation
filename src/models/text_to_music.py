@@ -122,3 +122,25 @@ def count_parameters(model: TextToMusic) -> dict[str, int]:
 
 def build_model(cfg: dict) -> TextToMusic:
     return TextToMusic(cfg)
+
+
+# --------------------------------------------------------------------------- compact checkpoints
+
+def frozen_parameter_names(model: nn.Module) -> set[str]:
+    return {name for name, p in model.named_parameters() if not p.requires_grad}
+
+
+def compact_state_dict(model: nn.Module) -> dict:
+    """State dict without frozen parameters (e.g. frozen DistilBERT layers, ~265 MB), which are
+    identical to the public pretrained weights and are reloaded from them when the model is built."""
+    frozen = frozen_parameter_names(model)
+    return {k: v for k, v in model.state_dict().items() if k not in frozen}
+
+
+def load_compact_state_dict(model: nn.Module, state: dict) -> None:
+    """Load a full or compact state dict; only frozen parameters may be missing."""
+    missing, unexpected = model.load_state_dict(state, strict=False)
+    frozen = frozen_parameter_names(model)
+    bad = [k for k in missing if k not in frozen]
+    if bad or unexpected:
+        raise RuntimeError(f"checkpoint mismatch: missing {bad[:5]}, unexpected {list(unexpected)[:5]}")
