@@ -76,7 +76,7 @@ def test_end_to_end_evaluation_and_paper_assets(tmp_path: Path):
 
     paper = tmp_path / "paper"
     subprocess.run([sys.executable, str(ROOT / "scripts" / "make_paper_assets.py"), "--eval-root", str(eval_root),
-                    "--paper-dir", str(paper)], check=True, capture_output=True)
+                    "--paper-dir", str(paper), "--include-other"], check=True, capture_output=True)
     tex = (paper / "tables" / "main_results.tex").read_text(encoding="utf-8")
     assert r"\begin{table*}" in tex and "smoke" in tex
     assert (paper / "figures" / "forgetting_curve.pdf").exists()

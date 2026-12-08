@@ -69,13 +69,17 @@ def main() -> None:
     ap.add_argument("--eval-root", default=str(ROOT / "outputs" / "eval"))
     ap.add_argument("--paper-dir", default=str(ROOT / "paper"))
     ap.add_argument("--pick", default="rerank", choices=["rerank", "first"])
+    ap.add_argument("--include-other", action="store_true",
+                    help="also include runs whose config is not one of M1-M5/M4-A (e.g. smoke tests)")
     args = ap.parse_args()
     eval_root, paper = Path(args.eval_root), Path(args.paper_dir)
     (paper / "tables").mkdir(parents=True, exist_ok=True)
     (paper / "figures").mkdir(parents=True, exist_ok=True)
 
     summaries, samples = load_runs(eval_root)
-    models = [m for m in ORDER if m in summaries] + [m for m in summaries if m not in ORDER]
+    models = [m for m in ORDER if m in summaries]
+    if args.include_other:
+        models += [m for m in summaries if m not in ORDER]
     if not models:
         raise SystemExit(f"no evaluated runs under {eval_root}")
     rows_by_model = {m: [r for r in samples[m] if r["pick"] == args.pick] for m in models}
