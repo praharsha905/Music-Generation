@@ -54,7 +54,7 @@ listening test.
 - [x] 6. Text encoders + attribute-only encoder
 - [x] 7. Music decoders M1–M5
 - [x] 8. Losses + resumable trainer
-- [ ] 9. Unified inference (CFG, masks, Best-of-N)
+- [x] 9. Unified inference (CFG, masks, Best-of-N)
 - [ ] 10. Evaluation, statistics, paper exports
 - [ ] 11. Colab notebook
 - [ ] Phase 2: Lakh pretraining
