@@ -236,7 +236,15 @@ def train(cfg: dict, run_dir: str | Path, resume: bool = True, device: str = "au
                  f"{' *best*' if improved else ''}")
 
     best_record = min(history, key=lambda r: r["val_nll_per_note"]) if history else {}
-    summary = {"name": cfg.get("name"), "completed": True, "best_epoch": best_record.get("epoch"), "best_val": best_record,
+    import os
+    import platform
+
+    env = {"torch": torch.__version__, "cuda": torch.version.cuda, "python": platform.python_version(),
+           "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
+           "platform": "kaggle" if os.environ.get("KAGGLE_KERNEL_RUN_TYPE") else
+                       "colab" if os.environ.get("COLAB_RELEASE_TAG") else platform.system().lower()}
+    summary = {"name": cfg.get("name"), "completed": True, "environment": env,
+               "best_epoch": best_record.get("epoch"), "best_val": best_record,
                "epochs_run": len(history), "params": params, "device": device,
                "train_seconds_this_session": round(time.time() - t_start, 1)}
     save_json(summary, run_dir / "train_summary.json")
