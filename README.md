@@ -25,7 +25,7 @@ flat event tokens for the M1 baseline.
 
 | ID | Representation | Decoder | Conditioning | Purpose |
 |----|----------------|---------|--------------|---------|
-| M1 | Flat events | LSTM | initial state | classic baseline |
+| M1 | MIDI-like events (no bar/position tokens) | LSTM | initial state | classic baseline |
 | M2 | CP-REMI+ | LSTM | concat | representation gain (vs M1) |
 | M3 | CP-REMI+ | GRU | concat | LSTM vs GRU |
 | M4 | CP-REMI+ | **MA-LSTM** | FiLM + cross-attention + CFG | proposed Text-MA-LSTM |
@@ -48,7 +48,7 @@ listening test.
 - [x] 0. Repository skeleton, config system, utilities
 - [x] 1. POP909 download + annotation-aware MIDI parsing
 - [x] 2. Segment-level attribute extraction
-- [ ] 3. Tokenizers (CP-REMI+, flat)
+- [x] 3. Tokenizers (CP-REMI+, REMI-flat, MIDI-like)
 - [ ] 4. Text prompts (templated + free-form test set)
 - [ ] 5. Dataset building, windowing, augmentation
 - [ ] 6. Text encoders + attribute-only encoder

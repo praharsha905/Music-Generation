@@ -51,3 +51,23 @@ using `src/data/attributes.py` — the same code later measures generated music.
 - Thresholds are refit on the **training split only** when the dataset is built (Step 5);
   the defaults above are for reference.
 - Mood is not an independent target (it is a function of the other labels); it is reported as such.
+
+## Tokenization (Step 3, src/data/tokenizers.py)
+Three serializations of the same quantized notes (shared bins: tempo 40–200 BPM in 5-BPM steps,
+24 duration bins = 1–16 sixteenths exactly then 20…64, 16 velocity bins of width 8).
+
+| Tokenizer | Used by | Vocabulary | Tokens per bar (120 songs) | Relative length |
+|---|---|---|---|---|
+| CP-REMI+ (6-slot compound) | M2–M5 | (6, 34, 4, 89, 25, 17) per slot | 22.1 | 1.0× |
+| MIDI-like (on/off/shift/velocity) | M1 | 596 | 71.3 | 3.2× |
+| REMI flat (same events as CP, one slot per token) | ablation | 184 | 94.7 | 4.3× |
+
+- Round trip notes → tokens → notes is exact for all three on 120 real songs (0 mismatches).
+- Information lost by the shared bins: 0.5% of note durations change (mean 1.5 sixteenths; mostly
+  trimming of overlapping same-pitch notes and notes > 1 bar), mean |velocity error| 2.0.
+- CP-REMI+ rows: `[family, metric, track, pitch, duration, velocity]`; families PAD, BOS, EOS, TEMPO,
+  BAR, NOTE. `metric` = position (NOTE) or tempo bin (TEMPO). Empty bars still emit a BAR row.
+- The model generates the TEMPO token itself, so tempo adherence of generated music is measurable
+  (not copied from the prompt).
+- A 512-token window covers ~23 bars in CP-REMI+ but only ~7 bars in MIDI-like: the context
+  advantage of compound tokens is part of the representation effect M1 vs M2 measures.
